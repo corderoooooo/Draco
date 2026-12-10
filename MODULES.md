@@ -55,7 +55,7 @@ iniciar sesión (`homelabAuthed`). Ver `homelab.go` (`/api/homelab/login`) + `ss
 
 ## Añadir un módulo nuevo "Draco X"
 
-Requiere tocar el código y recompilar:
+Requiere tocar el código y recompilar (el código está en la carpeta `src/`):
 
 1. **Interfaz:** crea `web/x.html` (lo más fácil: copiar `web/health.html`).
    Mantén el `TOKEN`, el latido (`/api/ping`), el `pagehide` y el enlace
@@ -73,7 +73,8 @@ Requiere tocar el código y recompilar:
 ## Compilar
 
 ```bash
-./build.sh
-# o:
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o Draco.exe .
+./build.sh            # desde la raíz; genera Draco.exe en la raíz
+# o, desde src/:
+cd src && GOFLAGS=-mod=mod GOOS=windows GOARCH=amd64 \
+  go build -trimpath -ldflags "-s -w -H windowsgui" -o ../Draco.exe .
 ```

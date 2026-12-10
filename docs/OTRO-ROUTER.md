@@ -8,6 +8,9 @@ F@st 5657** (operadores tipo MásMóvil / Lowi / Vodafone en España), que expon
 Pero **Draco funciona con cualquier router**. Esta guía explica qué funciona sin tocar nada y, si
 quieres, cómo **modificar el código** para dar soporte nativo a otra marca.
 
+> 📁 Todas las rutas de archivos de esta guía (`main.go`, `netscan.go`, `sagemcom.go`,
+> `web/index.html`…) son **relativas a la carpeta [`src/`](../src/)**, donde vive el código fuente.
+
 ---
 
 ## 1. Lo que ya funciona con cualquier router (sin tocar nada)

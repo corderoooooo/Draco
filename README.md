@@ -67,9 +67,11 @@ mismo** desde el código (ver [Compilar](#-compilar-desde-el-código)).
 ## 📦 Código fuente
 
 Todo el código está en este repositorio (Go + HTML/CSS/JS, sin dependencias de compilación
-externas). Puntos de entrada:
+externas). En la raíz solo están el README, la licencia y la documentación; **el código fuente
+vive en [`src/`](src/)**:
 
 ```
+src/
 ├── main.go              # servidor local, roles/arranque, configuración
 ├── launcher.go          # launcher y registro de módulos
 ├── sagemcom.go          # cliente del router (API json-req)
@@ -324,15 +326,15 @@ Raspberry, Pi-hole, Tailscale, Tor, router…) con para qué se usa cada cosa es
 Con Go instalado, en la carpeta del proyecto:
 
 ```bash
-./build.sh
+./build.sh            # desde la raíz; genera Draco.exe en la raíz del proyecto
 # equivale a:
-GOFLAGS=-mod=mod GOOS=windows GOARCH=amd64 \
-  go build -trimpath -ldflags "-s -w -H windowsgui" -o Draco.exe .
+cd src && GOFLAGS=-mod=mod GOOS=windows GOARCH=amd64 \
+  go build -trimpath -ldflags "-s -w -H windowsgui" -o ../Draco.exe .
 ```
 
 Se usa `GOFLAGS=-mod=mod` porque la dependencia de SSH (`golang.org/x/crypto/ssh`) va incluida en
-`third_party/` sin `go.sum`, de modo que compila **sin conexión a internet**. El icono se incrusta
-desde `rsrc_windows_amd64.syso`.
+`src/third_party/` sin `go.sum`, de modo que compila **sin conexión a internet**. El icono se
+incrusta desde `src/rsrc_windows_amd64.syso`.
 
 ---
 
