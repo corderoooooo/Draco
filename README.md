@@ -353,7 +353,4 @@ desde `rsrc_windows_amd64.syso`.
 
 ## 📄 Licencia
 
-**© 2026 corderoooooo. Todos los derechos reservados.** Draco es *código a la vista*
-(source-available), no código abierto: puedes descargarlo, compilarlo y modificarlo para tu **uso
-personal**, pero **no está permitido re-subirlo, reflejarlo (mirror) ni redistribuirlo**. Este
-repositorio es la **única fuente oficial de descarga**. Consulta el archivo [LICENSE](LICENSE).
+MIT © 2026 corderoooooo. Consulta el archivo [LICENSE](LICENSE).

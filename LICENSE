@@ -1,37 +1,21 @@
-Licencia de Draco
-Copyright (c) 2026 corderoooooo. Todos los derechos reservados.
+MIT License
 
-Repositorio oficial (única fuente autorizada):
-https://github.com/corderoooooo/Draco
+Copyright (c) 2026 corderoooooo
 
-Este software ("Draco") y su código fuente se publican como "código a la vista"
-(source-available), NO como software de código abierto. El autor conserva todos
-los derechos salvo los que se conceden expresamente a continuación.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. USO PERMITIDO
-   Se te permite, sin coste, descargar, usar, compilar y modificar Draco para tu
-   uso personal y privado.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-2. FUENTE ÚNICA — PROHIBIDO RE-SUBIRLO
-   El repositorio oficial indicado arriba es la ÚNICA fuente autorizada de
-   descarga y distribución de Draco. En particular, NO está permitido:
-   a) volver a subir (re-upload), republicar, reflejar (mirror), empaquetar o
-      alojar este repositorio, su código fuente o sus binarios (incluido
-      Draco.exe) en cualquier otro sitio, plataforma, tienda o repositorio;
-   b) redistribuir Draco, con o sin modificaciones, por cualquier medio;
-   c) presentar Draco, en todo o en parte, como obra propia.
-
-3. ENLACES Y CONTRIBUCIONES
-   Puedes enlazar libremente al repositorio oficial. Se permiten los "forks" en
-   GitHub cuyo único fin sea proponer cambios al repositorio oficial mediante
-   pull requests; no se permite usarlos como fuente alternativa de descarga ni
-   mantener copias publicadas al margen del repositorio oficial.
-
-4. OTROS USOS
-   Cualquier uso no contemplado aquí —redistribución, uso comercial, inclusión
-   en otro producto, etc.— requiere permiso previo y por escrito del autor.
-
-5. SIN GARANTÍA
-   El software se proporciona "TAL CUAL", sin garantía de ningún tipo, expresa o
-   implícita. En ningún caso el autor será responsable de reclamaciones, daños u
-   otras responsabilidades derivadas del uso del software o relacionadas con él.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
