@@ -232,6 +232,56 @@ salida, las estadísticas del control y una gráfica de tráfico en vivo.
 
 Para **navegar** por Tor, configura el navegador/app con el proxy **SOCKS5 `<IP-TS-PI>:9050`**.
 
+#### Usar Tor desde más dispositivos (móvil, portátil, otro PC…)
+
+El mismo Tor de la Raspberry lo pueden compartir todos tus dispositivos: cada uno se conecta al
+proxy SOCKS de la Pi **a través de Tailscale**, así que funciona también fuera de casa. Solo hay que
+(1) dar de alta el dispositivo en Tailscale, (2) **autorizarlo** en Tor y (3) configurar el proxy.
+
+**1) Da de alta el dispositivo en Tailscale.** Instala la app de Tailscale en el móvil/portátil e
+inicia sesión con **la misma cuenta**. Apunta su IP de Tailscale (empieza por `100.`): la ves en la
+consola de Tailscale o, en un equipo, con `tailscale ip -4`. La llamaremos `<IP-TS-NUEVO>`.
+
+**2) Autoriza ese dispositivo en Tor.** En la Raspberry, edita `/etc/tor/torrc` y añade una línea
+`SocksPolicy accept` por cada dispositivo, **antes** del `reject *`:
+
+```
+SocksPort <IP-TS-PI>:9050
+SocksPolicy accept <IP-TS-PC>       # tu PC
+SocksPolicy accept <IP-TS-NUEVO>    # tu móvil
+SocksPolicy accept <IP-TS-OTRO>     # otro equipo…
+SocksPolicy reject *
+```
+
+> **Atajo:** si prefieres autorizar de golpe a **todos** tus dispositivos de Tailscale, cambia las
+> líneas `accept` por una sola: `SocksPolicy accept 100.64.0.0/10` (el rango de Tailscale). Es más
+> cómodo, pero da acceso al Tor de la Pi a cualquier equipo de tu tailnet; usa la lista por IP si
+> quieres control fino.
+
+Aplica los cambios: `sudo systemctl restart tor@default`.
+
+**3) Configura el proxy SOCKS5 en el dispositivo** (apuntando siempre a `<IP-TS-PI>:9050`, con el
+dispositivo conectado a Tailscale):
+
+- **PC / portátil (Windows · macOS · Linux):** en **Firefox**, *Ajustes → Red → Configuración →
+  Configuración manual del proxy → SOCKS v5*, host `<IP-TS-PI>`, puerto `9050`, y marca **"Usar DNS
+  del proxy con SOCKS v5"** (evita fugas de DNS). Cualquier app con soporte SOCKS5 vale igual.
+- **Android:** el sistema no trae ajuste de SOCKS, así que usa una app que lo redirija sin root,
+  como **Drony** (crea una VPN local y reenvía el tráfico): en su perfil de red pon *Proxy manual →
+  SOCKS5*, host `<IP-TS-PI>`, puerto `9050`. Alternativa: un navegador con soporte de proxy propio.
+- **iPhone / iPad:** iOS solo permite proxy **HTTP** en los ajustes de Wi-Fi, no SOCKS5. Para SOCKS5
+  necesitas una app que lo soporte (p. ej. clientes de proxy tipo *Shadowrocket*/*Potatso*)
+  apuntando a `<IP-TS-PI>:9050`.
+
+**4) Comprueba que sales por Tor.** Desde ese dispositivo entra en
+<https://check.torproject.org>: debe decir que estás usando Tor y mostrar una **IP distinta** a la
+tuya. En **Draco → Hub → Tor** verás la misma salida y las estadísticas (es el Tor compartido de la
+Pi).
+
+> ⚠️ Recuerda: solo la app que configures con el proxy irá por Tor; el resto del dispositivo sale
+> normal. Y la Pi debe seguir teniendo los puertos de Tor **atados a la IP de Tailscale**, nunca
+> abiertos a internet.
+
 ### 4. Draco Homelab (login SSH de la Raspberry)
 
 Para **entrar** al módulo Homelab tendrás que introducir las credenciales SSH de la Raspberry
