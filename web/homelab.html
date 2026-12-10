@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#8203;</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=draco6">
+<style>
+:root{ --bg:#050505; --panel:#0f0f0f; --panel2:#181818; --line:#262626; --text:#f2f2f2; --muted:#9a9a9a; --accent:#e10600; --red:#ff2a1f; --green:#39d98a; --amber:#ffb24d; --r:10px; }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:210px 1fr;height:100%}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:18px 10px;display:flex;flex-direction:column;gap:2px}
+.brand{padding:4px 0 10px;text-align:center}.brand img{width:120px}
+.modlink{display:block;color:var(--muted);text-decoration:none;font-size:12px;padding:4px 12px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.modlink:hover{color:var(--text)}
+.mtitle{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:2px 12px 8px}
+nav button{background:none;border:0;color:var(--muted);text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button:hover{background:var(--panel2);color:var(--text)}nav button.on{background:#1c0a0a;color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+.spacer{flex:1}.small{font-size:11px;color:var(--muted);padding:6px 12px}
+main{overflow:auto;padding:24px 28px}
+h1{margin:0 0 2px;font-size:22px}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.g3{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h2{margin:0 0 10px;font-size:16px}
+.gaugewrap{display:flex;flex-direction:column;align-items:center}
+.gv{font-size:13px;color:var(--muted);margin-top:2px}
+canvas{width:100%;height:70px;margin-top:8px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.p-green{background:#0f2a1c;color:var(--green)}.p-red{background:#2a0f0f;color:#ff6a60}.p-grey{background:#1a1a1a;color:#aaa}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.btn:hover{border-color:#5a1414}.btn.sm{padding:5px 10px;font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.muted{color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:40px}
+input{padding:8px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.toast{position:fixed;right:16px;bottom:52px;display:flex;flex-direction:column;gap:8px;z-index:50}
+.toast>div{background:#1a1a1a;border:1px solid var(--line);border-left:3px solid var(--green);padding:10px 14px;border-radius:8px;max-width:360px}
+.toast>div.err{border-left-color:var(--red)}
+</style>
+<style>:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef2;--line:#d7dbe2;--text:#15181d;--muted:#5b616b} :root[data-theme="light"] nav button.on{background:#f3dede;color:#15181d} :root[data-theme="light"] .warn{background:#fff6e5;border-color:#e6c48a;color:#5a4a1a} :root[data-theme="light"] .cve{background:#fff0f0;border-color:#e6b9b9} :root[data-theme="light"] .tip{background:#fff}
+#draco-theme-btn{position:fixed;bottom:12px;right:14px;z-index:9999;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font:12px "Segoe UI",system-ui;opacity:.75}
+#draco-theme-btn:hover{opacity:1}</style>
+<script>try{if(localStorage.getItem('draco-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+<nav>
+  <div class="brand"><img src="/logo.png?v=draco6" alt=""></div>
+  <a href="/" class="modlink">‹ Módulos</a>
+  <div class="mtitle">Draco Homelab</div>
+  <button data-v="perf" class="on">Rendimiento</button>
+  <button data-v="serv">Servicios</button>
+  <div class="spacer"></div><div class="small">Tu Raspberry en tiempo real</div>
+</nav>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const TOKEN="__TOKEN__";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(p,b){ const r=await fetch(p,{method:b===undefined?"GET":"POST",headers:{"X-Token":TOKEN,"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)}); let j; try{j=await r.json();}catch{throw new Error("Respuesta no válida");} if(!r.ok||(j&&j.error))throw new Error((j&&j.error)||("HTTP "+r.status)); return j; }
+function toast(m,e){ const d=document.createElement("div"); if(e)d.className="err"; d.textContent=m; $("#toast").appendChild(d); setTimeout(()=>d.remove(),e?7000:3500); }
+const views={}; let current="perf", poll=null;
+function show(v){ current=v; document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); if(poll){clearInterval(poll);poll=null;} views[v](); }
+document.querySelectorAll("nav button[data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
+function mount(h){ $("#main").innerHTML=h; }
+const upfmt=s=>{ s=+s||0; const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60); return (d?d+"d ":"")+(h?h+"h ":"")+m+"m"; };
+
+// ----- Gauge circular (SVG) -----
+function gauge(id,pct,color,big,small){
+  pct=Math.max(0,Math.min(100,pct||0));
+  const r=52,c=2*Math.PI*r,off=c*(1-pct/100);
+  return `<div class="gaugewrap"><svg width="140" height="140" viewBox="0 0 140 140">
+    <circle cx="70" cy="70" r="${r}" fill="none" stroke="#222" stroke-width="12"></circle>
+    <circle id="${id}arc" cx="70" cy="70" r="${r}" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round"
+      stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 70 70)"></circle>
+    <text id="${id}big" x="70" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="var(--text)">${big}</text>
+    <text x="70" y="94" text-anchor="middle" font-size="12" fill="var(--muted)">${esc(small||"")}</text></svg></div>`;
+}
+const hist={cpu:[],ram:[],temp:[]};
+function spark(cv,data,color){ if(!cv)return; const ctx=cv.getContext("2d"),w=cv.width=cv.clientWidth*2,h=cv.height=140; ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle="#1f1f1f";ctx.lineWidth=1; for(let i=1;i<4;i++){const y=h*i/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  if(data.length<2)return; const n=60,pts=data.slice(-n),step=w/(n-1);
+  ctx.beginPath(); pts.forEach((v,i)=>{const x=i*step,y=h-(v/100)*h; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.lineTo((pts.length-1)*step,h); ctx.lineTo(0,h); ctx.closePath();
+  const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,color+"55"); g.addColorStop(1,color+"00"); ctx.fillStyle=g; ctx.fill();
+  ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=3; pts.forEach((v,i)=>{const x=i*step,y=h-(v/100)*h; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
+}
+const tcol=t=>t<60?"#39d98a":t<75?"#ffb24d":"#ff2a1f";
+const pcol=p=>p<70?"#39d98a":p<88?"#ffb24d":"#ff2a1f";
+
+views.perf=async()=>{
+  mount(`<h1>Rendimiento de la Raspberry</h1><p class="sub">CPU, memoria y temperatura en tiempo real (vía la API del Pi‑hole).</p>
+   <div class="grid g3">
+    <div class="card"><h2>CPU</h2><div id="g-cpu"></div><canvas id="c-cpu"></canvas></div>
+    <div class="card"><h2>Memoria</h2><div id="g-ram"></div><canvas id="c-ram"></canvas></div>
+    <div class="card"><h2>Temperatura</h2><div id="g-temp"></div><canvas id="c-temp"></canvas></div>
+   </div>
+   <div class="card" style="margin-top:14px" id="upcard"><span class="muted">Encendida desde hace:</span> <b id="uptime">—</b></div>`);
+  const tick=async()=>{ try{ const m=await api("/api/homelab/metrics");
+    hist.cpu.push(m.cpu_pct||0); hist.ram.push(m.ram_pct||0); hist.temp.push(Math.min(100,(m.temp_c||0)/90*100));
+    ["cpu","ram","temp"].forEach(k=>{ if(hist[k].length>120)hist[k].shift(); });
+    $("#g-cpu").innerHTML=gauge("cpu",m.cpu_pct,pcol(m.cpu_pct),(m.cpu_pct||0).toFixed(0)+"%","uso");
+    $("#g-ram").innerHTML=gauge("ram",m.ram_pct,pcol(m.ram_pct),(m.ram_pct||0).toFixed(0)+"%","en uso");
+    $("#g-temp").innerHTML=gauge("temp",Math.min(100,(m.temp_c||0)/90*100),tcol(m.temp_c),(m.temp_c||0).toFixed(0)+"°","CPU");
+    $("#uptime").textContent=upfmt(m.uptime);
+    spark($("#c-cpu"),hist.cpu,"#e10600"); spark($("#c-ram"),hist.ram,"#ffb24d"); spark($("#c-temp"),hist.temp,tcol(m.temp_c));
+  }catch(e){ mount(`<h1>Rendimiento</h1><div class="empty">${esc(e.message)}<br><span class="muted">Comprueba que el Pi‑hole está configurado y accesible en Draco Hub.</span></div>`); if(poll){clearInterval(poll);poll=null;} } };
+  await tick(); poll=setInterval(tick,2000);
+};
+
+views.serv=async()=>{
+  mount(`<h1>Servicios</h1><p class="sub">Estado de los servicios de tu Raspberry. Reiniciar usa la conexión SSH con la que has entrado.</p>
+   <div class="grid g3" id="serv"><div class="empty" style="grid-column:1/-1">Comprobando…</div></div>`);
+  const card=(id,name,ok,detail)=>`<div class="card"><div class="row between"><h2 style="margin:0">${esc(name)}</h2><span class="pill ${ok?'p-green':'p-red'}">${ok?'Activo':'Sin conexión'}</span></div>
+    <div class="muted" style="margin:8px 0;font-size:13px">${esc(detail)}</div><button class="btn sm" data-svc="${id}">Reiniciar</button></div>`;
+  let ph=false,phd="",ts=false,tsd="",tor=false,tord="";
+  try{ const m=await api("/api/homelab/metrics"); ph=!!m.ok; phd=`CPU ${m.cpu_pct}% · RAM ${m.ram_pct}% · ${m.temp_c}°C`; }catch(e){ phd=e.message; }
+  try{ const s=await api("/api/tailscale/status"); const peers=Object.values(s.Peer||{}); const all=[s.Self||{},...peers]; const on=all.filter(x=>x.Online).length; ts=g(s,"BackendState")==="Running"; tsd=`${on}/${all.length} dispositivos en línea`; }catch(e){ tsd="no disponible"; }
+  try{ const t=await api("/api/tor/check"); tor=!!t.is_tor; tord=tor?("salida por Tor · "+(t.country||"")):"la salida no es Tor"; }catch(e){ tord="no disponible"; }
+  $("#serv").innerHTML = card("pihole","Pi‑hole",ph,phd)+card("tailscale","Tailscale",ts,tsd)+card("tor","Tor",tor,tord);
+  document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=async()=>{ if(!confirm(`¿Reiniciar el servicio ${b.dataset.svc} en la Raspberry por SSH?`))return; b.disabled=true;
+    try{ await api("/api/homelab/restart",{service:b.dataset.svc}); toast("Servicio reiniciado"); }catch(e){ toast(e.message,true); } b.disabled=false; });
+};
+function g(o,k){ return o?o[k]:undefined; }
+
+// ---- Login: hay que introducir las credenciales SSH para entrar al módulo ----
+function setNav(on){ document.querySelectorAll('nav button[data-v]').forEach(b=>b.style.display=on?'':'none');
+  let lock=$("#navlock"); if(lock)lock.remove();
+  if(on){ const sp=document.querySelector('nav .spacer'); const b=document.createElement('button'); b.id="navlock"; b.textContent="🔒 Bloquear"; b.style.color="var(--muted)"; b.onclick=lockModule; sp.after(b); } }
+async function lockModule(){ if(poll){clearInterval(poll);poll=null;} try{ await api("/api/homelab/logout",{}); }catch(e){} gate(); }
+async function gate(msg){
+  if(poll){clearInterval(poll);poll=null;}
+  setNav(false);
+  mount(`<h1>Acceso a Draco Homelab</h1><p class="sub">Introduce las credenciales SSH de tu Raspberry para entrar al módulo.</p>
+   <div class="card" style="max-width:420px">
+     <label class="muted" style="font-size:12px">Host o IP</label>
+     <input id="l-host" placeholder="100.x.x.x (IP de Tailscale del Pi)" style="width:100%;margin:4px 0 12px">
+     <label class="muted" style="font-size:12px">Usuario</label>
+     <input id="l-user" placeholder="pi" style="width:100%;margin:4px 0 12px">
+     <label class="muted" style="font-size:12px">Contraseña</label>
+     <input id="l-pass" type="password" placeholder="••••••••" style="width:100%;margin:4px 0 14px" autocomplete="off">
+     <div class="row"><button class="btn" id="l-go" style="background:var(--accent);border-color:var(--accent);color:#fff">Entrar</button>
+       <span class="muted" id="l-msg" style="font-size:12px">${msg?esc(msg):""}</span></div>
+     <div class="note" id="l-note">Draco se conecta por SSH para comprobar las credenciales. Se guardan cifradas en tu equipo (DPAPI de Windows).</div></div>`);
+  try{ const c=await api("/api/homelab/config"); $("#l-host").value=c.host||""; $("#l-user").value=c.user||"";
+    if(c.has_pass){ $("#l-pass").placeholder="•••••••• (guardada)"; $("#l-note").innerHTML="Tienes una contraseña <b>guardada</b>: deja el campo vacío para usarla, o escribe otra para actualizarla."; } }catch(e){}
+  const go=async()=>{ const btn=$("#l-go"); btn.disabled=true; $("#l-msg").textContent="Conectando…";
+    try{ await api("/api/homelab/login",{host:$("#l-host").value.trim(),user:$("#l-user").value.trim(),pass:$("#l-pass").value});
+      setNav(true); show("perf");
+    }catch(e){ $("#l-msg").innerHTML='<span style="color:var(--red)">'+esc(e.message)+'</span>'; btn.disabled=false; } };
+  $("#l-go").onclick=go;
+  $("#l-pass").addEventListener("keydown",e=>{ if(e.key==="Enter")go(); });
+  $("#l-host").focus();
+}
+
+const _ping=()=>fetch("/api/ping",{headers:{"X-Token":TOKEN}}).catch(()=>{});
+setInterval(_ping,10000); _ping();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) _ping(); });
+window.addEventListener("focus",_ping);
+window.addEventListener("pagehide",(e)=>{ if(e.persisted) return; try{ navigator.sendBeacon("/api/bye?t="+TOKEN); }catch(x){} });
+// Al abrir el módulo se exige login (se re-bloquea por si quedó una sesión previa abierta).
+(async()=>{ try{ await api("/api/homelab/logout",{}); }catch(e){} gate(); })();
+</script>
+<button id="draco-theme-btn" onclick="(function(){var el=document.documentElement;var l=el.getAttribute('data-theme')!=='light';if(l)el.setAttribute('data-theme','light');else el.removeAttribute('data-theme');try{localStorage.setItem('draco-theme',l?'light':'dark')}catch(e){}})()">◐ Tema</button>
+</body>
+</html>

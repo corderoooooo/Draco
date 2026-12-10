@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#8203;</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=draco6">
+<style>
+:root{ --bg:#050505; --panel:#0f0f0f; --panel2:#181818; --line:#262626; --text:#f2f2f2; --muted:#9a9a9a; --accent:#e10600; --red:#ff2a1f; --green:#39d98a; --amber:#ffb24d; --r:10px; }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 26px 60px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.top img{width:52px}
+.modlink{color:var(--muted);text-decoration:none;font-size:13px}
+.modlink:hover{color:var(--text)}
+h1{margin:0;font-size:24px}
+.sub{color:var(--muted);margin:2px 0 18px}
+.warn{background:#20160a;border:1px solid #5a3a12;border-radius:var(--r);padding:12px 14px;margin-bottom:16px;font-size:13px}
+.warn b{color:#ffcf99}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.btn{background:var(--accent);border:1px solid var(--accent);color:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;font:inherit}
+.btn.ghost{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.btn:disabled{opacity:.5;cursor:default}
+.prog{height:6px;background:#222;border-radius:4px;overflow:hidden;flex:1;min-width:120px}
+.prog>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.r-alta{background:#2a0f0f;color:#ff6a60}.r-media{background:#2a210f;color:var(--amber)}.r-baja{background:#0f2430;color:#5ec8ff}.r-info{background:#1a1a1a;color:#bbb}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.hhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hhead b{font-size:15px}.hhead .mono{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px}
+.mono{font-family:Consolas,monospace}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.okmsg{color:var(--green)}
+.cves{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.cve{background:#160a0a;border:1px solid #3a1212;border-radius:8px;padding:6px 9px;font-size:13px}
+.cve a{font-family:Consolas,monospace;font-weight:600}
+.ver{font-family:Consolas,monospace;font-size:11px;color:#8bd;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+</style>
+<style>:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef2;--line:#d7dbe2;--text:#15181d;--muted:#5b616b} :root[data-theme="light"] nav button.on{background:#f3dede;color:#15181d} :root[data-theme="light"] .warn{background:#fff6e5;border-color:#e6c48a;color:#5a4a1a} :root[data-theme="light"] .cve{background:#fff0f0;border-color:#e6b9b9} :root[data-theme="light"] .tip{background:#fff}
+#draco-theme-btn{position:fixed;bottom:12px;right:14px;z-index:9999;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font:12px "Segoe UI",system-ui;opacity:.75}
+#draco-theme-btn:hover{opacity:1}</style>
+<script>try{if(localStorage.getItem('draco-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="/logo.png?v=draco6" alt=""><div><a href="/" class="modlink">‹ Módulos</a><h1>Draco Audit</h1></div></div>
+  <p class="sub">Auditoría defensiva de tu red: busca dispositivos y puertos/servicios abiertos y te marca los riesgos con cómo arreglarlos.</p>
+
+  <div class="warn">⚠️ <b>Úsalo solo en tu propia red o en una en la que tengas permiso explícito.</b> Draco Audit <b>detecta y aconseja</b>: comprueba qué puertos están abiertos y qué vulnerabilidades conocidas se asocian a ese servicio, pero <b>no entra en ningún dispositivo, no prueba contraseñas ni explota fallos</b>. Las CVE son orientativas según el tipo de servicio (no se confirma la versión exacta): aplican si el equipo está sin parchear.</div>
+
+  <div class="bar">
+    <button class="btn" id="go">Analizar la red</button>
+    <button class="btn ghost" id="exp" disabled>Descargar informe</button>
+    <button class="btn ghost" id="hist">Historial</button>
+    <div class="prog" id="progwrap" style="display:none"><i id="prog"></i></div>
+    <span class="muted" id="state"></span>
+  </div>
+  <div id="histpanel"></div>
+
+  <div class="sum" id="sum"></div>
+  <div id="out"><div class="empty">Pulsa "Analizar la red" para empezar. Puede tardar un minuto según el número de dispositivos.</div></div>
+</div>
+
+<script>
+const TOKEN="__TOKEN__";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(p,b){ const r=await fetch(p,{method:b===undefined?"GET":"POST",headers:{"X-Token":TOKEN,"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)}); let j; try{j=await r.json();}catch{throw new Error("Respuesta no válida");} if(!r.ok||(j&&j.error))throw new Error((j&&j.error)||("HTTP "+r.status)); return j; }
+const $=s=>document.querySelector(s);
+const riskName={alta:"Riesgo alto",media:"Riesgo medio",baja:"Riesgo bajo",info:"Informativo"};
+let poll=null, lastStatus=null;
+function download(name, html){ const blob=new Blob([html],{type:"text/html;charset=utf-8"}); const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
+function buildReport(s){
+  const now=new Date().toLocaleString("es-ES");
+  const sm=s.summary||{};
+  const sumLine=["alta","media","baja","info"].filter(k=>sm[k]).map(k=>`${sm[k]} ${riskName[k]}`).join(" · ")||"sin hallazgos";
+  const hosts=(s.hosts||[]).map(h=>{
+    const ports=(h.ports||[]).map(p=>{
+      const cves=(p.cves||[]).map(c=>`<div>${esc(c.id)} <b>${esc(c.name)}</b> — ${esc(c.desc)} (${esc(c.severity)})</div>`).join("");
+      return `<tr><td>${p.port}</td><td>${esc(p.service)}${p.banner?" · "+esc(p.banner):""}</td><td>${esc(riskName[p.risk]||p.risk)}</td><td>${esc(p.note)}${cves}</td></tr>`;
+    }).join("");
+    return `<h3>${esc(h.host||"(sin nombre)")} — ${esc(h.ip)} <small>${esc(h.mac||"")}</small></h3>${ports?`<table><tr><th>Puerto</th><th>Servicio</th><th>Riesgo</th><th>Detalle</th></tr>${ports}</table>`:"<p>Sin puertos abiertos.</p>"}`;
+  }).join("");
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe Draco Audit</title>
+  <style>body{font:14px/1.5 "Segoe UI",sans-serif;color:#111;max-width:900px;margin:30px auto;padding:0 20px}h1{margin:0}h3{margin:22px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px}small{color:#888;font-weight:normal}table{width:100%;border-collapse:collapse;margin-top:6px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top;font-size:13px}th{background:#f3f3f3}.meta{color:#666;margin:4px 0 18px}@media print{body{margin:0}}</style></head>
+  <body><h1>Informe de auditoría de red — Draco Audit</h1><div class="meta">Generado el ${esc(now)} · ${esc(sumLine)} · ${(s.hosts||[]).length} dispositivos</div>
+  <p style="color:#a00;font-size:12px">Documento informativo de seguridad defensiva. Las CVE son orientativas según el tipo de servicio.</p>
+  ${hosts||"<p>No se detectaron dispositivos.</p>"}
+  <p style="margin-top:30px;color:#888;font-size:12px">Para guardarlo como PDF: abre este archivo y usa Imprimir → Guardar como PDF.</p><button id="draco-theme-btn" onclick="(function(){var el=document.documentElement;var l=el.getAttribute('data-theme')!=='light';if(l)el.setAttribute('data-theme','light');else el.removeAttribute('data-theme');try{localStorage.setItem('draco-theme',l?'light':'dark')}catch(e){}})()">◐ Tema</button>
+</body></html>`;
+}
+document.getElementById("exp").onclick=()=>{ if(!lastStatus)return; const d=new Date(),p=n=>String(n).padStart(2,"0"); download(`draco-audit-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.html`, buildReport(lastStatus)); };
+function render(s){ lastStatus=s;
+  // resumen
+  const sm=s.summary||{};
+  $("#sum").innerHTML = ["alta","media","baja","info"].filter(k=>sm[k]).map(k=>`<span class="pill r-${k}">${sm[k]} ${esc(riskName[k])}</span>`).join("");
+  // Cambios desde el último análisis
+  let chHtml="";
+  const ch=s.changes||{};
+  if(s.done && !ch.first_run){
+    const nd=ch.new_devices||[], np=ch.new_ports||[];
+    if(nd.length||np.length){
+      chHtml=`<div class="card" style="border-color:#5a3a12;background:#20160a;margin-bottom:12px"><b style="color:#ffcf99">Cambios desde el último análisis</b>`;
+      if(nd.length) chHtml+=`<div style="margin-top:6px"><b>${nd.length} dispositivo(s) nuevo(s):</b> ${nd.map(d=>esc((d.host||d.ip)+" ("+d.ip+")")).join(", ")}</div>`;
+      if(np.length) chHtml+=`<div style="margin-top:6px"><b>${np.length} puerto(s) nuevo(s) abierto(s):</b> ${np.map(p=>esc((p.host||p.ip)+" :"+p.port+" "+p.service)).join(", ")}</div>`;
+      chHtml+=`<div class="muted" style="font-size:12px;margin-top:6px">Si no reconoces estos cambios, revísalos: podrían indicar un equipo o servicio no autorizado.</div></div>`;
+    } else { chHtml=`<div class="card" style="margin-bottom:12px"><span class="okmsg">Sin cambios respecto al análisis anterior.</span></div>`; }
+  } else if(s.done && ch.first_run){ chHtml=`<div class="card" style="margin-bottom:12px"><span class="muted">Primer análisis guardado como referencia. En el próximo verás los cambios.</span></div>`; }
+  const hosts=s.hosts||[];
+  if(!hosts.length){ $("#out").innerHTML = chHtml + (s.done?'<div class="empty">No se detectaron dispositivos.</div>':'<div class="empty">Escaneando…</div>'); return; }
+  $("#out").innerHTML = chHtml + hosts.map(h=>{
+    const nm = h.host || "(sin nombre)";
+    const open = h.ports||[];
+    const cveHtml = cves => (cves&&cves.length) ? `<div class="cves">${cves.map(c=>`<div class="cve"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.id)}</a> <b>${esc(c.name)}</b> <span class="pill r-alta">${esc(c.severity)}</span><div class="muted" style="font-size:12px">${esc(c.desc)}</div></div>`).join("")}</div>` : "";
+    const body = open.length ? `<table><tr><th>Puerto</th><th>Servicio</th><th>Riesgo</th><th>Recomendación y vulnerabilidades conocidas</th></tr>
+      ${open.map(p=>`<tr><td class="mono">${p.port}</td><td>${esc(p.service)}${p.banner?`<div class="ver" title="Versión detectada">${esc(p.banner)}</div>`:""}</td><td><span class="pill r-${p.risk}">${esc(riskName[p.risk]||p.risk)}</span></td><td><span class="muted">${esc(p.note)}</span>${cveHtml(p.cves)}</td></tr>`).join("")}</table>`
+      : '<div class="okmsg" style="margin-top:8px">Sin puertos abiertos detectados. 👍</div>';
+    return `<div class="card"><div class="hhead"><b>${esc(nm)}</b>${h.self?'<span class="pill r-info">este PC</span>':""}<span class="mono">${esc(h.ip)}</span><span class="mono">${esc(h.mac||"")}</span></div>${body}</div>`;
+  }).join("");
+}
+$("#go").onclick=async()=>{
+  $("#go").disabled=true; $("#progwrap").style.display=""; $("#state").textContent="Buscando dispositivos…";
+  try{ await api("/api/audit/start",{}); }catch(e){ $("#state").textContent=e.message; $("#go").disabled=false; return; }
+  if(poll)clearInterval(poll);
+  poll=setInterval(async()=>{
+    try{
+      const s=await api("/api/audit/status");
+      const pct = s.total? Math.round(s.scanned/s.total*100):0;
+      $("#prog").style.width=(s.running?Math.max(5,pct):100)+"%";
+      $("#state").textContent = s.running? `Analizando ${s.scanned}/${s.total} dispositivos… (${s.elapsed}s)` : (s.done?`Listo · ${(s.hosts||[]).length} dispositivos`:"");
+      render(s);
+      if(s.done){ clearInterval(poll); poll=null; $("#go").disabled=false; if((s.hosts||[]).length) $("#exp").disabled=false; }
+    }catch(e){}
+  },1500);
+};
+
+let histOpen=false;
+const fmtTs=ts=>{ const d=new Date(ts*1000),p=n=>String(n).padStart(2,"0"); return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+$("#hist").onclick=async()=>{
+  const panel=$("#histpanel");
+  if(histOpen){ panel.innerHTML=""; histOpen=false; return; }
+  histOpen=true; panel.innerHTML='<div class="muted" style="margin:10px 0">Cargando historial…</div>';
+  try{
+    const r=await api("/api/audit/history"); const h=r.history||[];
+    if(!h.length){ panel.innerHTML='<div class="card" style="margin-top:10px"><span class="muted">Aún no hay informes guardados. Ejecuta un análisis y se guardará aquí.</span></div>'; return; }
+    panel.innerHTML=`<div class="card" style="margin-top:10px"><b>Informes anteriores</b><div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">`+
+      h.map(e=>{ const sm=e.summary||{}; const pills=["alta","media","baja","info"].filter(k=>sm[k]).map(k=>`<span class="pill r-${k}">${sm[k]} ${esc(riskName[k])}</span>`).join(" ")||'<span class="muted">sin hallazgos</span>';
+        return `<div class="row hist-item" data-ts="${e.ts}" style="justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer">
+          <div><b>${fmtTs(e.ts)}</b> <span class="muted">· ${e.devices} dispositivos</span></div><div>${pills}</div></div>`; }).join("")+
+      `</div></div>`;
+    panel.querySelectorAll(".hist-item").forEach(el=>el.onclick=async()=>{
+      try{ const s=await api("/api/audit/history/item?ts="+el.dataset.ts); render(s); $("#exp").disabled=!(s.hosts||[]).length; $("#state").textContent="Mostrando informe del "+fmtTs(+el.dataset.ts); window.scrollTo({top:0,behavior:"smooth"}); }
+      catch(e){ $("#state").textContent=e.message; }
+    });
+  }catch(e){ panel.innerHTML='<div class="card" style="margin-top:10px"><span class="muted">No se pudo cargar el historial.</span></div>'; }
+};
+
+const _ping=()=>api("/api/ping").catch(()=>{});
+setInterval(_ping,10000); _ping();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) _ping(); });
+window.addEventListener("focus",_ping);
+window.addEventListener("pagehide",(e)=>{ if(e.persisted) return; try{ navigator.sendBeacon("/api/bye?t="+TOKEN); }catch(x){} });
+</script>
+</body>
+</html>

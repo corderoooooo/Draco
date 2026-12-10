@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#8203;</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=draco6">
+<style>
+:root{ --bg:#050505; --panel:#0f0f0f; --panel2:#181818; --line:#262626; --text:#f2f2f2; --muted:#9a9a9a; --accent:#e10600; --red:#ff2a1f; --r:14px; }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(1200px 600px at 50% -10%, #1a0606 0%, var(--bg) 60%);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:48px 24px 60px}
+.brand{text-align:center;margin-bottom:8px}
+.brand img{width:150px;height:auto;filter:drop-shadow(0 0 18px #e1060066)}
+h1{font-size:30px;letter-spacing:.5px;margin:10px 0 2px;font-weight:700}
+h1 b{color:var(--red)}
+.sub{color:var(--muted);margin:0 0 34px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;width:100%;max-width:900px}
+.mod{position:relative;text-align:left;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:22px;cursor:pointer;transition:.15s;color:inherit;text-decoration:none;display:block}
+.mod:hover{border-color:#5a1414;transform:translateY(-3px);box-shadow:0 12px 30px #0008}
+.mod.soon{opacity:.5;cursor:default}
+.mod.soon:hover{transform:none;border-color:var(--line);box-shadow:none}
+.mod .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#1c0a0a;border:1px solid #3a1212;margin-bottom:14px;font-size:22px}
+.mod h2{margin:0 0 6px;font-size:18px}
+.mod p{margin:0;color:var(--muted);font-size:13px;min-height:34px}
+.badge{position:absolute;top:16px;right:16px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
+.b-ready{color:#bdbdbd;border-color:#333;background:#161616}
+.b-new{color:#ff6a60;border-color:#5a1414;background:#1c0a0a}
+.foot{margin-top:40px;color:#555;font-size:12px;text-align:center}
+.foot b{color:#777}
+.quit{margin-top:14px;background:none;border:1px solid var(--line);color:var(--muted);padding:7px 16px;border-radius:8px;cursor:pointer;font:inherit}
+.quit:hover{border-color:#5a1414;color:var(--text)}
+</style>
+<style>:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef2;--line:#d7dbe2;--text:#15181d;--muted:#5b616b} :root[data-theme="light"] nav button.on{background:#f3dede;color:#15181d} :root[data-theme="light"] .warn{background:#fff6e5;border-color:#e6c48a;color:#5a4a1a} :root[data-theme="light"] .cve{background:#fff0f0;border-color:#e6b9b9} :root[data-theme="light"] .tip{background:#fff}
+#draco-theme-btn{position:fixed;bottom:12px;right:14px;z-index:9999;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font:12px "Segoe UI",system-ui;opacity:.75}
+#draco-theme-btn:hover{opacity:1}</style>
+<script>try{if(localStorage.getItem('draco-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="/logo.png?v=draco6" alt=""></div>
+  <h1>Draco<b>.</b></h1>
+  <p class="sub">Launcher modular — elige un módulo para empezar.</p>
+
+  <div class="grid" id="grid"><div class="muted" style="grid-column:1/-1;text-align:center">Buscando módulos…</div></div>
+
+  <button class="quit" id="quit">Salir de Draco</button>
+  <div class="foot">Draco · <b>local y privado</b> · todo se ejecuta en tu propio PC (127.0.0.1)</div>
+</div>
+
+<script>
+const TOKEN = "__TOKEN__";
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const raw = (p,b)=>fetch(p,{method:b===undefined?"GET":"POST",headers:{"X-Token":TOKEN,"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});
+async function api(p,b){ const r=await raw(p,b); let j; try{j=await r.json();}catch{throw new Error("Respuesta no válida");} if(!r.ok||(j&&j.error))throw new Error((j&&j.error)||("HTTP "+r.status)); return j; }
+// Descubre los módulos de la carpeta modules/ y los pinta.
+const badgeCls = b => b==="Nuevo"?"b-new":"b-ready";
+async function loadModules(){
+  const grid=document.getElementById("grid");
+  try{
+    const mods=(await api("/api/modules")).modules||[];
+    if(!mods.length){ grid.innerHTML='<div class="muted" style="grid-column:1/-1;text-align:center">No se encontraron módulos en la carpeta <b>modules/</b>.</div>'; return; }
+    grid.innerHTML = mods.map(m=>`<div class="mod" data-id="${esc(m.id)}">
+      ${m.badge?`<span class="badge ${badgeCls(m.badge)}">${esc(m.badge)}</span>`:""}
+      <div class="ico">${esc(m.icon||"🧩")}</div><h2>${esc(m.name)}</h2><p>${esc(m.desc||"")}</p></div>`).join("");
+    // Abre el módulo en la MISMA ventana (sin abrir ventanas nuevas).
+    grid.querySelectorAll(".mod[data-id]").forEach(c=>c.onclick=()=>{ window.location.href = "/"+c.dataset.id; });
+    // Aviso: nuevas vulnerabilidades explotadas (CISA KEV) en la tarjeta de Draco Feed.
+    api("/api/feed/status").then(s=>{
+      if(s && s.kev_new>0){ const fc=grid.querySelector('.mod[data-id="feed"]'); if(fc){
+        let bd=fc.querySelector(".badge"); if(!bd){ bd=document.createElement("span"); bd.className="badge"; fc.appendChild(bd); }
+        bd.className="badge b-new"; bd.textContent=`${s.kev_new} nueva${s.kev_new>1?"s":""}`;
+        const p=fc.querySelector("p"); if(p) p.insertAdjacentHTML("beforeend",` <b style="color:#ff6a60">· ${s.kev_new} vulnerabilidad${s.kev_new>1?"es":""} explotada${s.kev_new>1?"s":""} nueva${s.kev_new>1?"s":""} en CISA</b>`);
+      }}
+    }).catch(()=>{});
+  }catch(e){ grid.innerHTML='<div class="muted" style="grid-column:1/-1;text-align:center">'+esc(e.message)+'</div>'; }
+}
+loadModules();
+// Mantener viva la app
+const _ping=()=>api("/api/ping").catch(()=>{});
+setInterval(_ping,10000); _ping();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) _ping(); });
+window.addEventListener("focus",_ping);
+window.addEventListener("pagehide",(e)=>{ if(e.persisted) return; try{ navigator.sendBeacon("/api/bye?t="+TOKEN); }catch(err){} });
+// Salir
+document.getElementById("quit").onclick=async()=>{ if(!confirm("¿Cerrar Draco por completo?")) return; try{ await api("/api/quit",{}); }catch(e){} document.body.innerHTML='<div style="padding:80px;text-align:center;color:#888">Draco se ha cerrado. Puedes cerrar esta ventana.</div>'; };
+</script>
+<button id="draco-theme-btn" onclick="(function(){var el=document.documentElement;var l=el.getAttribute('data-theme')!=='light';if(l)el.setAttribute('data-theme','light');else el.removeAttribute('data-theme');try{localStorage.setItem('draco-theme',l?'light':'dark')}catch(e){}})()">◐ Tema</button>
+</body>
+</html>

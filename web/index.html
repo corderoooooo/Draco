@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#8203;</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=draco6">
+<style>
+:root{
+  --bg:#050505; --panel:#0f0f0f; --panel2:#181818; --line:#262626; --text:#f2f2f2; --muted:#9a9a9a;
+  --accent:#e10600; --accent2:#b80500; --red:#ff2a1f; --amber:#ff7a2e; --blue:#8a8a8a; --green:#e8e8e8;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:210px 1fr;height:100%}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:18px 10px;display:flex;flex-direction:column;gap:2px}
+.modlink{display:block;color:var(--muted);text-decoration:none;font-size:12px;padding:4px 12px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.modlink:hover{color:var(--text)}
+.brand{padding:6px 22px 22px;text-align:center}
+.brand img{width:176px;height:auto;display:inline-block;filter:drop-shadow(0 0 14px #e1060055)}
+nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;color:var(--muted);display:flex;gap:10px;align-items:center}
+nav button:hover{background:var(--panel2);color:var(--text)}
+nav button.on{background:var(--panel2);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+nav .spacer{flex:1}
+nav .small{font-size:12px;color:var(--muted);padding:6px 12px}
+main{overflow:auto;padding:26px 30px 60px}
+main.full{padding:0;overflow:hidden}
+h1{font-size:21px;margin:0 0 4px}
+h2{font-size:15px;margin:0 0 12px;color:var(--text)}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.stat .v{font-size:26px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .d{color:var(--muted);font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.btn{all:unset;cursor:pointer;background:var(--panel2);border:1px solid var(--line);padding:7px 13px;border-radius:8px;font-weight:550;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn.pri:hover{background:var(--accent)}
+.btn.danger{color:#ff6b61;border-color:#5a0a06}
+.btn.danger:hover{background:#2a0403}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+input,select{background:#000;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+label.f{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}
+label.f input{color:var(--text);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:550;font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+td{padding:7px 8px;border-bottom:1px solid #1c1c1c;vertical-align:middle}
+tr:hover td{background:#160606}
+.mono{font-family:Consolas,ui-monospace,monospace;font-size:12.5px}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid transparent}
+.p-green{background:#1c1c1c;color:#f2f2f2;border-color:#3a3a3a}
+.p-red{background:#3d0503;color:#ff6b61;border-color:#7a0a05}
+.p-amber{background:#2e1408;color:#ff9a5c;border-color:#5a260c}
+.p-blue{background:#1a1a1a;color:#bdbdbd;border-color:#333}
+.p-grey{background:#161616;color:#8a8a8a}
+.scroll{max-height:460px;overflow:auto}
+.toast{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:9}
+.toast div{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;max-width:420px;box-shadow:0 6px 20px #0008}
+.toast div.err{border-left-color:var(--red)}
+.empty{color:var(--muted);padding:20px;text-align:center}
+.finding{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--panel)}
+.finding.alto{border-left-color:var(--red)} .finding.medio{border-left-color:var(--amber)}
+.finding.bajo{border-left-color:#7a0a05} .finding.ok{border-left-color:#e8e8e8} .finding.info{border-left-color:#444}
+.finding .t{font-weight:600}
+.finding .fix{margin-top:6px;padding:8px 10px;background:#000;border-radius:6px;color:#dcdcdc}
+.finding .fix::before{content:"Cómo mejorarlo: ";color:var(--accent);font-weight:600}
+.bar{height:8px;background:#000;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:var(--accent);transition:width .4s}
+.toggle{position:relative;width:44px;height:24px;background:#3a414b;border-radius:99px;cursor:pointer;transition:.2s;flex:none}
+.toggle::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:var(--accent)} .toggle.on::after{left:23px}
+canvas{width:100%;height:170px;display:block}
+.tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:7px 12px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+pre{white-space:pre-wrap;word-break:break-all;background:#000;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:520px;overflow:auto;font-size:12px}
+.hide{display:none!important}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* ===== Minimal ===== */
+:root{--panel:#0b0b0b;--panel2:#141414;--line:#1c1c1c;--r:18px}
+html,body{font:14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+nav{background:var(--bg);border-right:0;padding:28px 16px}
+.brand{padding:4px 0 34px}
+.brand img{width:120px}
+nav button{padding:9px 14px;border-radius:10px;font-size:13.5px;letter-spacing:.1px;position:relative}
+nav button:hover{background:transparent;color:#fff}
+nav button.on{background:transparent;box-shadow:none;color:#fff;font-weight:600}
+nav button.on::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+nav .small{color:#555;font-size:11.5px}
+main{padding:44px 56px 70px}
+h1{font-size:28px;font-weight:600;letter-spacing:-.5px;margin-bottom:6px}
+h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.sub{font-size:13px;margin-bottom:28px}
+.grid{gap:18px}
+.card{border:0;border-radius:var(--r);padding:24px 26px;background:var(--panel)}
+.btn{border:0;background:var(--panel2);border-radius:999px;padding:8px 16px;font-weight:500}
+.btn:hover{background:#1e1e1e;border:0}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.pri:hover{background:#ff1a0d}
+.btn.danger{background:transparent;color:#ff4d44;box-shadow:inset 0 0 0 1px #3a0805}
+.btn.danger:hover{background:#1a0303}
+.btn.sm{padding:4px 11px}
+input,select{background:#000;border:1px solid #1f1f1f;border-radius:10px;padding:8px 12px}
+th{border-bottom:0;background:var(--panel);font-weight:500;text-transform:uppercase;font-size:10.5px;letter-spacing:.8px;color:#6a6a6a;padding:6px 10px}
+td{border-bottom:0;padding:9px 10px}
+tr:hover td{background:#110505}
+.pill{border:0;font-weight:500;padding:2px 10px}
+.finding{border:0;border-left:3px solid #333;border-radius:12px;background:var(--panel)}
+.finding .fix{background:#050505}
+.toast div{border:0;border-left:3px solid var(--accent);border-radius:12px;background:#141414}
+.toggle{background:#2a2a2a}
+.tabs{border-bottom:0;gap:18px}
+.tabs button{padding:6px 0}
+/* ===== Resumen ===== */
+.hero{position:relative;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;padding:40px 44px;border-radius:24px;overflow:hidden;
+  background:radial-gradient(900px 380px at 0% 0%,rgba(225,6,0,.22),transparent 60%),radial-gradient(600px 300px at 100% 100%,rgba(225,6,0,.10),transparent 60%),#0a0a0a}
+.ring-wrap{position:relative;width:230px;height:230px}
+.ring{width:230px;height:230px;transform:rotate(-90deg);filter:drop-shadow(0 0 18px rgba(225,6,0,.55))}
+.ring-bg{fill:none;stroke:#1a1a1a;stroke-width:14}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-c .big{font-size:52px;font-weight:700;letter-spacing:-2px;line-height:1}
+.ring-c .lbl{margin-top:6px}
+.lbl{color:#7a7a7a;font-size:11px;text-transform:uppercase;letter-spacing:1.4px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.huge{font-size:56px;font-weight:700;letter-spacing:-2.5px;line-height:1.05;margin-top:8px;font-variant-numeric:tabular-nums}
+.huge.red{color:var(--accent);text-shadow:0 0 28px rgba(225,6,0,.55)}
+.hero-stats .d{color:#6f6f6f;font-size:12.5px;margin-top:6px}
+.strip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.chip{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:999px;padding:10px 18px;font-weight:500}
+.chip i{width:8px;height:8px;border-radius:50%;background:#444}
+.chip.on i{background:#e8e8e8;box-shadow:0 0 10px #fff8}
+.chip.off i{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.chip small{color:#6f6f6f;font-size:12px}
+.shield{margin-left:auto;display:flex;align-items:center;gap:14px;background:var(--panel);border-radius:999px;padding:8px 10px 8px 20px}
+.shield b{font-weight:600}
+.toggle.big{width:58px;height:32px}
+.toggle.big::after{width:26px;height:26px}
+.toggle.big.on::after{left:29px}
+.toggle.on{box-shadow:0 0 18px rgba(225,6,0,.55)}
+.pause{display:flex;gap:6px;align-items:center}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+canvas#hist{height:200px}
+.gauges{display:flex;gap:18px;justify-content:space-around;flex-wrap:wrap}
+.gauge{position:relative;width:220px;text-align:center}
+.gauge svg{width:220px;height:130px;filter:drop-shadow(0 0 12px rgba(225,6,0,.35))}
+.g-bg{fill:none;stroke:#1a1a1a;stroke-width:14;stroke-linecap:round}
+.g-fg{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.g-v{position:absolute;left:0;right:0;top:62px;font-size:36px;font-weight:700;letter-spacing:-1.5px}
+.g-v span{font-size:13px;font-weight:500;color:#7a7a7a;letter-spacing:0;margin-left:3px}
+.g-sub{color:#5f5f5f;font-size:11.5px;margin-top:2px}
+.hb{display:flex;flex-direction:column;gap:10px}
+.hb-row{display:grid;grid-template-columns:170px 1fr 92px;gap:12px;align-items:center}
+.hb-l{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-l span{display:block;color:#5f5f5f;font-size:11px}
+.hb-t{height:10px;background:#141414;border-radius:99px;overflow:hidden}
+.hb-f{height:100%;border-radius:99px;background:linear-gradient(90deg,#5a5a5a,#cfcfcf)}
+.hb-f.bad{background:linear-gradient(90deg,#7a0300,#ff2a1f);box-shadow:0 0 10px rgba(225,6,0,.6)}
+.hb-f.dim{opacity:.45}
+.hb-v{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.mini{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;color:#6f6f6f;font-size:12px}
+.mini b{color:#e8e8e8;font-weight:600} .mini b.redt{color:#ff3b30}
+.cols{display:flex;gap:6px;align-items:flex-end;height:110px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col-b{width:100%;min-height:2px;background:#3a3a3a;border-radius:6px 6px 2px 2px}
+.col.mine .col-b{background:linear-gradient(#ff2a1f,#7a0300);box-shadow:0 0 12px rgba(225,6,0,.6)}
+.col-n{font-size:10.5px;color:#7a7a7a;height:14px}
+.col-l{font-size:10.5px;color:#5f5f5f}
+.col.mine .col-l{color:#ff3b30;font-weight:700}
+details summary::-webkit-details-marker{color:#e10600}
+@media (max-width:1150px){.hero{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(3,1fr)}.huge{font-size:42px}}
+</style>
+<style>:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef2;--line:#d7dbe2;--text:#15181d;--muted:#5b616b} :root[data-theme="light"] nav button.on{background:#f3dede;color:#15181d} :root[data-theme="light"] .warn{background:#fff6e5;border-color:#e6c48a;color:#5a4a1a} :root[data-theme="light"] .cve{background:#fff0f0;border-color:#e6b9b9} :root[data-theme="light"] .tip{background:#fff}
+#draco-theme-btn{position:fixed;bottom:12px;right:14px;z-index:9999;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font:12px "Segoe UI",system-ui;opacity:.75}
+#draco-theme-btn:hover{opacity:1}</style>
+<script>try{if(localStorage.getItem('draco-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+<nav>
+  <div class="brand"><img src="/logo.png?v=draco6" alt=""></div>
+  <a href="/" class="modlink">‹ Módulos</a>
+  <button data-v="resumen" class="on">Resumen</button>
+  <button data-v="dispositivos">Dispositivos</button>
+  <button data-v="wifi">Wi‑Fi</button>
+  <button data-v="pihole">Pi‑hole</button>
+  <button data-v="vpn">VPN</button>
+  <button data-v="tor">Tor</button>
+  <button data-v="diag">Diagnóstico</button>
+  <button data-v="router">Router</button>
+  <button data-v="ajustes">Ajustes</button>
+  <div class="spacer"></div>
+  <div class="small" id="navstatus">Conectando…</div>
+  <button id="quit">Cerrar</button>
+</nav>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nk = k => k.toLowerCase().replace(/_/g, "");
+function g(o, ...keys){ for(const k of keys){ if(o==null||typeof o!=="object") return undefined; const f=Object.keys(o).find(x=>nk(x)===nk(k)); o = f===undefined?undefined:o[f]; } return o; }
+function unwrap(v){ for(let i=0;i<3;i++){ if(v&&typeof v==="object"&&!Array.isArray(v)){ const ks=Object.keys(v); if(ks.length===1&&v[ks[0]]&&typeof v[ks[0]]==="object"){ v=v[ks[0]]; continue; } } break; } return v; }
+const arr = v => { v = unwrap(v); return Array.isArray(v) ? v : []; };
+const fmt = n => n==null||isNaN(n) ? "–" : Number(n).toLocaleString("es-ES");
+const truthy = v => v===true || v==="true" || v==="True" || v===1 || v==="1";
+
+function toast(msg, err=false){ const d=document.createElement("div"); if(err) d.className="err"; d.textContent=msg; $("#toast").appendChild(d); setTimeout(()=>d.remove(), err?7000:3500); }
+
+async function api(path, body){
+  const r = await fetch(path, {method: body===undefined?"GET":"POST", headers:{"X-Token":TOKEN,"Content-Type":"application/json"}, body: body===undefined?undefined:JSON.stringify(body)});
+  let j; try{ j = await r.json(); }catch{ throw new Error("Respuesta no válida de la app"); }
+  if(!r.ok || (j && j.error)) throw new Error(j.error || ("HTTP "+r.status));
+  return j;
+}
+// Caché de lecturas del router (la API del router es lenta). TTL corto: cambiar de pestaña no repite consultas.
+const _rcache = new Map(); // xpath -> {t, value, error}
+async function rget(xpaths, maxAge=8000){
+  const now = Date.now();
+  const need = xpaths.filter(x=>{ const c=_rcache.get(x); return !c || (now-c.t)>maxAge || c.error; });
+  if(need.length){
+    const r = await api("/api/router/get", {xpaths:need});
+    need.forEach((x,i)=>_rcache.set(x, {t:Date.now(), value:r.values[i], error:r.errors[i]}));
+  }
+  return xpaths.map(x=>{ const c=_rcache.get(x)||{}; return {value:c.value, error:c.error}; });
+}
+function rfresh(){ _rcache.clear(); }
+const rset = async (xpath, value) => { const r = await api("/api/router/set", {xpath, value:String(value)}); _rcache.clear(); return r; };
+// Caché de lecturas GET del Pi-hole (TTL corto)
+const _phcache = new Map();
+const ph = async (path, method="GET", body)=>{
+  method = method||"GET";
+  if(method==="GET"){
+    const c=_phcache.get(path);
+    if(c && (Date.now()-c.t)<4000) return c.v;
+    const v = await api("/api/pihole", {method, path, body});
+    _phcache.set(path, {t:Date.now(), v}); return v;
+  }
+  _phcache.clear();
+  return api("/api/pihole", {method, path, body});
+};
+
+// ---------- Navegación ----------
+const views = {};
+let current = "resumen", timer = null;
+// Tipo de router: "sagemcom" (API completa) o "generic" (otras marcas: Draco usa el escaneo del PC y el Pi‑hole).
+let routerKind = "sagemcom", routerKindReason = "";
+const isGeneric = ()=> routerKind !== "sagemcom";
+async function loadKind(){
+  try{ const k = await api("/api/router/kind"); routerKind = k.kind||"sagemcom"; routerKindReason = k.reason||""; }
+  catch(_){ /* deja el valor por defecto */ }
+}
+function show(v){
+  current = v;
+  document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  clearInterval(timer); timer=null;
+  $("#main").innerHTML = "";
+  $("#main").classList.toggle("full", v==="pihole");
+  views[v]();
+}
+document.querySelectorAll("nav button[data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
+$("#quit").onclick = async ()=>{ if(!confirm("¿Cerrar el panel?")) return; try{await api("/api/quit",{})}catch{} document.body.innerHTML='<div class="empty" style="padding:80px">El panel se ha cerrado. Puedes cerrar esta ventana.</div>'; };
+const _ping = ()=>api("/api/ping").catch(()=>{});
+setInterval(_ping, 10000); _ping();
+// Al volver a la ventana (dejar de estar minimizada o recuperar el foco), latido inmediato.
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) _ping(); });
+window.addEventListener("focus", _ping);
+// Al cerrar de verdad la ventana, cerrar también el programa. Una navegación a un enlace externo
+// no cuenta: solo avisamos si la página se descarga y no es porque se abra otra pestaña.
+window.addEventListener("pagehide", (e)=>{ if(e.persisted) return; try{ navigator.sendBeacon("/api/bye?t="+TOKEN); }catch(err){} });
+
+function mount(html){ $("#main").innerHTML = html; }
+const errBox = e => `<div class="empty">⚠ ${esc(e.message||e)}</div>`;
+
+// ---------- Datos comunes ----------
+let cache = {hosts:null, phClients:null};
+function hostName(h){ return g(h,"userHostName") || g(h,"userFriendlyName") || g(h,"hostName") || g(h,"alias") || "(sin nombre)"; }
+function connType(h){
+  const it = String(g(h,"interfaceType")||"").toLowerCase(), l1 = String(g(h,"layer1Interface")||"").toLowerCase();
+  if(it.includes("wifi")||it.includes("802.11")||l1.includes("wifi")) return "Wi‑Fi";
+  if(it.includes("eth")||l1.includes("ethernet")) return "Cable";
+  return it||"?";
+}
+function netBlocked(h){ const st = g(h,"blacklistStatus"); return st!==undefined ? truthy(st) : truthy(g(h,"blacklisted")); }
+// Filtro MAC del Wi‑Fi (modo Deny = lista negra real: el dispositivo no puede conectarse)
+const MFP = {"2,4 GHz":'Device/WiFi/AccessPoints/AccessPoint[Alias="PRIV0"]/MACFiltering', "5 GHz":'Device/WiFi/AccessPoints/AccessPoint[Alias="VID1"]/MACFiltering'};
+const normMac = m => String(m||"").trim().toUpperCase();
+async function loadMF(){
+  const names = Object.keys(MFP), xs = []; names.forEach(n=>xs.push(MFP[n]+"/Mode", MFP[n]+"/MACAddresses"));
+  const mf = {bands:{}, deny:[]};
+  try{
+    const r = await rget(xs);
+    names.forEach((n,i)=>{ const mode = r[2*i].error?null:r[2*i].value, lst = r[2*i+1].error?null:r[2*i+1].value;
+      if(mode==null && r[2*i].error) return;
+      // El router guarda la lista como elementos {uid, MACAddress}
+      const items = (Array.isArray(lst) ? lst.map(x=>({uid:g(x,"uid"), mac:normMac(g(x,"MACAddress")||x)}))
+                     : String(lst||"").split(",").map(m=>({uid:null, mac:normMac(m)}))).filter(x=>x.mac);
+      const list = items.map(x=>x.mac);
+      mf.bands[n] = {mode, list, items, arrayList: Array.isArray(lst)}; if(mode!=null && /deny|black/i.test(String(mode))) mf.deny.push(n); });
+  }catch(e){}
+  cache.mf = mf; return mf;
+}
+function macBlocked(mac){ const mf = cache.mf; if(!mf) return false; mac = normMac(mac); return mf.deny.some(n=>mf.bands[n].list.includes(mac)); }
+function isBlocked(h){ return macBlocked(g(h,"physAddress")) || netBlocked(h); }
+let setBlocked = ()=>{};
+// Añade o quita una MAC de la lista del filtro en las bandas que están en modo Deny (nunca toca una lista en modo Allow).
+async function mfUpdate(mac, add){
+  const mf = cache.mf || await loadMF(); mac = normMac(mac); if(!mac) return;
+  if(add){
+    // Pone en "Deny" la banda que esté sin filtrar ("Allow all"). Una banda en modo "Allow" (lista blanca) no se toca nunca.
+    const denyVal = mf.deny.length ? String(mf.bands[mf.deny[0]].mode) : null;
+    for(const n of Object.keys(MFP)){
+      if(mf.deny.includes(n)) continue;
+      const mode = String(mf.bands[n] ? mf.bands[n].mode ?? "" : "");
+      if((/allow|white/i.test(mode)) && !/all/i.test(mode)) throw new Error(`La banda de ${n} tiene el filtro MAC en modo "Allow" (solo permitidos). Cámbialo a "Deny" en la web del router antes de usar la lista negra.`);
+      let done = false;
+      for(const v of (denyVal ? [denyVal] : ["BLACKLIST","DENY"])){
+        try{ await rset(MFP[n]+"/Mode", v); done = true; break; }catch(e){}
+      }
+      if(!done) throw new Error(`No se pudo poner el filtro MAC de ${n} en modo Deny. Ponlo a mano en la web del router (Wi‑Fi → MAC Filter → ${n}).`);
+      mf.bands[n] = mf.bands[n] || {list:[], items:[], arrayList:true}; mf.bands[n].list = mf.bands[n].list || []; mf.bands[n].items = mf.bands[n].items || [];
+      mf.deny.push(n);
+    }
+  }
+  for(const n of mf.deny){
+    const b = mf.bands[n], has = b.list.includes(mac), xl = MFP[n]+"/MACAddresses";
+    if(add && !has){
+      if(b.arrayList!==false) await api("/api/router/addchild", {xpath: xl, value: {MACAddress: {MACAddress: mac}}});
+      else await rset(xl, b.list.concat(mac).join(","));
+    } else if(!add && has){
+      const its = b.items.filter(x=>x.mac===mac);
+      if(b.arrayList!==false){ for(const it of its) if(it.uid!=null) await api("/api/router/delchild", {xpath: `${xl}/MACAddress[@uid="${it.uid}"]`}); }
+      else await rset(xl, b.list.filter(m=>m!==mac).join(","));
+    }
+  }
+  await loadMF();
+}
+function uptime(s){ s=Number(s)||0; const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60); return d?`${d} d ${h} h`:`${h} h ${m} min`; }
+
+// ---------- Resumen ----------
+views.resumen = async ()=>{
+  mount(`<div class="hero">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b2f"/><stop offset="1" stop-color="#9e0400"/></linearGradient></defs>
+        <circle class="ring-bg" cx="100" cy="100" r="86"/><circle id="ringv" class="ring-fg" cx="100" cy="100" r="86" stroke-dasharray="540.35" stroke-dashoffset="540.35"/></svg>
+      <div class="ring-c"><div class="big" id="h-pct">–</div><div class="lbl">bloqueado hoy</div></div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="lbl">Consultas hoy</div><div class="huge" id="s-q">–</div><div class="d" id="s-q2"></div></div>
+      <div><div class="lbl">Anuncios bloqueados</div><div class="huge red" id="s-b">–</div><div class="d" id="s-b2"></div></div>
+      <div><div class="lbl">Dispositivos</div><div class="huge" id="s-dev">–</div><div class="d" id="s-dev2"></div></div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="chip" id="c-rt"><i></i><span id="s-rt">Router</span><small id="s-rt2"></small></div>
+    <div class="chip" id="c-net"><i></i><span>Internet</span><small id="c-net2"></small></div>
+    <div class="chip" id="c-ph"><i></i><span>Pi‑hole</span><small id="c-ph2"></small></div>
+    <div class="chip" id="c-ts"><i></i><span>Tailscale</span><small id="c-ts2"></small></div>
+    <div class="chip" id="c-tor"><i></i><span>Tor</span><small id="c-tor2"></small></div>
+    <div class="shield"><div><b>Bloqueo de anuncios</b><div class="muted" id="blkstate" style="font-size:12px"></div></div>
+      <div class="pause" id="blkbtns"><button class="btn sm" data-t="300">5 min</button><button class="btn sm" data-t="1800">30 min</button><button class="btn sm" data-t="3600">1 h</button></div>
+      <div class="toggle big" id="blk"></div></div>
+  </div>
+  <div class="card"><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Router</h2><span class="muted" id="r-model"></span></div>
+    <div class="grid g4" id="rinfo"><div class="empty" style="grid-column:1/-1">Cargando…</div></div></div>
+  <div class="card"><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Últimas 24 horas</h2>
+    <div class="legend"><span><i style="background:#555"></i>Consultas</span><span><i style="background:#e10600"></i>Bloqueadas</span></div></div>
+    <canvas id="hist"></canvas></div>
+  <div class="quick">
+    <button class="btn pri" onclick="show('diag')">Buscar problemas de red</button>
+    <button class="btn" onclick="show('dispositivos')">Dispositivos</button>
+    <button class="btn" onclick="phGravity(this)">Actualizar listas</button>
+    ${isGeneric()?"":'<button class="btn danger" onclick="routerReboot()">Reiniciar router</button>'}</div>`);
+  // Todo a la vez e independiente: si un servicio falla, los demás siguen mostrándose.
+  loadRouterSummary(); loadPiholeSummary(); loadHistory();
+  loadNetChip(); loadTsChip(); loadTorChip();
+  timer = setInterval(()=>{ loadPiholeSummary(); loadNetChip(); loadTsChip(); }, 15000);
+};
+// Chips de estado del Resumen: cada uno en su propio try/catch, sin bloquear a los demás.
+async function loadNetChip(){
+  try{ const r = await api("/api/internet"); setChip("#c-net", !!r.ok, r.ok ? (r.ms>=0?`${Math.round(r.ms)} ms`:"con salida") : "sin salida"); }
+  catch(e){ setChip("#c-net", false, "sin datos"); }
+}
+async function loadTsChip(){
+  try{ const st = await api("/api/tailscale/status"); const peers=Object.values(st.Peer||{}); const all=[st.Self||{}, ...peers];
+    const on = g(st,"BackendState")==="Running"; const online=all.filter(x=>x.Online).length;
+    setChip("#c-ts", on, on ? `${online}/${all.length} dispositivos` : esc(g(st,"BackendState")||"parado")); }
+  catch(e){ setChip("#c-ts", false, "no disponible"); }
+}
+async function loadTorChip(){
+  try{ const r = await api("/api/tor/check"); setChip("#c-tor", !!r.is_tor, r.is_tor ? ("salida "+(r.country||"anónima")) : "salida no es Tor"); }
+  catch(e){ setChip("#c-tor", false, "no disponible"); }
+}
+
+function countUp(el, to, fmtf=fmt){
+  if(!el) return; const from = Number(el.dataset.v||0); el.dataset.v = to;
+  const t0 = performance.now(), d = 900;
+  const step = t=>{ const k = Math.min(1,(t-t0)/d), e = 1-Math.pow(1-k,3); el.textContent = fmtf(Math.round(from+(to-from)*e)); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function setChip(id, ok, txt){ const c=$(id); if(!c) return; c.classList.toggle("on",ok); c.classList.toggle("off",!ok); const sm=c.querySelector("small"); if(sm && txt!=null) sm.textContent=txt; }
+
+async function loadRouterSummary(){
+  const rinfo = $("#rinfo");
+  if(isGeneric()){
+    // Sin API del router: mostramos lo que se puede saber desde el PC (escaneo de red).
+    setChip("#c-rt", true, "genérico");
+    $("#navstatus").textContent = "Router: genérico";
+    $("#r-model") && ($("#r-model").textContent = "Router genérico");
+    try{
+      const devs = arr(g(await api("/api/net/scan"),"devices"));
+      const on = devs.filter(d=>d.online).length;
+      if($("#ringv")) countUp($("#s-dev"), on); else $("#s-dev") && ($("#s-dev").textContent = on);
+      $("#s-dev2") && ($("#s-dev2").textContent = `${devs.length} vistos en la red`);
+      if(rinfo) rinfo.innerHTML = `<div class="empty" style="grid-column:1/-1">Router no reconocido (${esc(routerKindReason||"sin API compatible")}).<br><span class="muted">Draco no puede leer modelo, Wi‑Fi ni dispositivos desde este router. Usa la pestaña <b>Dispositivos</b> (escaneo del PC) y el resto de servicios con normalidad.</span></div>`;
+    }catch(e){ if(rinfo) rinfo.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`; }
+    return;
+  }
+  try{
+    // Lo esencial primero y por separado, para que una lectura de Wi‑Fi que falle no tumbe la tarjeta.
+    const [di, hosts] = await rget(["Device/DeviceInfo","Device/Hosts/Hosts"]);
+    if(di.error) throw new Error(di.error);
+    const d = unwrap(di.value);
+    const model = g(d,"modelName") || g(d,"productClass") || "F@st 5657";
+    const hs = arr(hosts.value); cache.hosts = hs;
+    const act = hs.filter(h=>truthy(g(h,"active")));
+    const wifiN = act.filter(h=>connType(h)==="Wi‑Fi").length, cableN = act.filter(h=>connType(h)==="Cable").length;
+    if($("#ringv")) countUp($("#s-dev"), act.length); else $("#s-dev") && ($("#s-dev").textContent = act.length);
+    $("#s-dev2") && ($("#s-dev2").textContent = `${wifiN} por Wi‑Fi · ${hs.length} conocidos`);
+    setChip("#c-rt", true, uptime(g(d,"upTime")));
+    $("#navstatus").textContent = "Router: conectado";
+    $("#r-model") && ($("#r-model").textContent = model);
+    let gw = "—"; try{ const c = await api("/api/config"); gw = (c.router_host||"").replace(/^https?:\/\//,"").replace(/[:/].*$/,"")||"—"; }catch(_){}
+    const card = (k,v,dd)=>`<div class="card stat"><div class="k">${k}</div><div class="v" style="font-size:20px">${v}</div><div class="d">${dd||""}</div></div>`;
+    if(rinfo) rinfo.innerHTML =
+      card("Modelo", esc(model), "Sagemcom") +
+      card("Firmware", esc(g(d,"softwareVersion")||"?"), esc(g(d,"hardwareVersion")||"")) +
+      card("Encendido", esc(uptime(g(d,"upTime"))), "sin reiniciar") +
+      `<div class="card stat"><div class="k">IP del router</div><div class="v mono" style="font-size:20px">${esc(gw)}</div><div class="d">puerta de enlace</div></div>` +
+      card("Dispositivos activos", act.length, `${wifiN} Wi‑Fi · ${cableN} cable`) +
+      `<div class="card stat" id="r-wifi"><div class="k">Red Wi‑Fi</div><div class="v" style="font-size:20px">…</div><div class="d"></div></div>` +
+      `<div class="card stat" id="r-b24"><div class="k">Banda 2,4 GHz</div><div class="v" style="font-size:20px">…</div><div class="d"></div></div>` +
+      `<div class="card stat" id="r-b5"><div class="k">Banda 5 GHz</div><div class="v" style="font-size:20px">…</div><div class="d"></div></div>`;
+    // Wi‑Fi aparte, en segundo plano: si falla, el resto de la tarjeta ya está puesto.
+    rget(["Device/WiFi/SSIDs","Device/WiFi/Radios"]).then(([ss,rad])=>{
+      const names = [...new Set(arr(ss.value).filter(x=>truthy(g(x,"enable"))).map(x=>g(x,"SSID")).filter(Boolean))];
+      const radios = arr(rad.value);
+      const band = f=>radios.find(x=>String(g(x,"operatingFrequencyBand")||"").replace(/\s/g,"").toLowerCase().startsWith(f));
+      const put = (id,v,dd)=>{ const el=$(id); if(el){ el.querySelector(".v").innerHTML=v; el.querySelector(".d").textContent=dd||""; } };
+      put("#r-wifi", esc(names[0]||"—")+(names.length>1?` <span class="muted" style="font-size:13px">+${names.length-1}</span>`:""), `${names.length} red${names.length===1?"":"es"} activa${names.length===1?"":"s"}`);
+      [["#r-b24","2.4"],["#r-b5","5"]].forEach(([id,f])=>{ const b=band(f);
+        put(id, !b?"no detectada":(truthy(g(b,"enable"))?'<span style="color:#7CFC9B">Encendida</span>':"Apagada"), b&&g(b,"channel")?("canal "+g(b,"channel")):""); });
+    }).catch(()=>{ ["#r-wifi","#r-b24","#r-b5"].forEach(id=>{ const el=$(id); if(el) el.querySelector(".v").textContent="—"; }); });
+  }catch(e){
+    setChip("#c-rt", false, "sin conexión"); $("#navstatus").textContent="Router: sin conexión";
+    $("#s-dev") && ($("#s-dev").textContent="—");
+    if(rinfo) rinfo.innerHTML = `<div class="empty" style="grid-column:1/-1">No se pudo leer el router: ${esc(e.message)}<br><span class="muted">Revisa la contraseña del router en Ajustes y activa "Recordar en este equipo".</span></div>`;
+  }
+}
+async function loadPiholeSummary(){
+  try{
+    const s = await ph("/stats/summary");
+    if($("#ringv")){
+      const pct = Number(g(s,"queries","percent_blocked"))||0;
+      countUp($("#s-q"), Number(g(s,"queries","total"))||0); countUp($("#s-b"), Number(g(s,"queries","blocked"))||0);
+      $("#ringv").style.strokeDashoffset = 540.35*(1-Math.min(pct,100)/100);
+      $("#h-pct").textContent = pct.toFixed(1).replace(".",",")+"%";
+      setChip("#c-ph", true, `${fmt(g(s,"gravity","domains_being_blocked"))} dominios en listas`);
+    } else
+    $("#s-q") && ($("#s-q").textContent = fmt(g(s,"queries","total")));
+    $("#s-q2") && ($("#s-q2").textContent = `${fmt(g(s,"clients","active"))} clientes · ${fmt(g(s,"queries","cached"))} en caché`);
+    $("#s-b") && ($("#s-b").textContent = fmt(g(s,"queries","blocked")));
+    $("#s-b2") && ($("#s-b2").textContent = $("#ringv") ? "anuncios y rastreadores" : `${(Number(g(s,"queries","percent_blocked"))||0).toFixed(1)} % · ${fmt(g(s,"gravity","domains_being_blocked"))} dominios en listas`);
+    const b = await ph("/dns/blocking");
+    paintBlocking(b);
+  }catch(e){ setChip("#c-ph", false, "sin conexión"); $("#s-q") && ($("#s-q").textContent="—"); $("#s-q2") && ($("#s-q2").textContent=e.message); $("#blkstate") && ($("#blkstate").textContent=e.message); }
+}
+function paintBlocking(b){
+  const on = g(b,"blocking")==="enabled" || g(b,"blocking")===true;
+  const t = $("#blk"); if(!t) return;
+  t.classList.toggle("on", on);
+  const timerS = g(b,"timer");
+  $("#blkstate").textContent = on ? "Activado: se están bloqueando anuncios y rastreadores." : ("Desactivado" + (timerS ? ` (se reactiva en ${Math.ceil(timerS/60)} min)` : ""));
+  t.onclick = async ()=>{ try{ paintBlocking(await ph("/dns/blocking","POST",{blocking:!on, timer:null})); toast(on?"Bloqueo desactivado":"Bloqueo activado"); }catch(e){ toast(e.message,true);} };
+  document.querySelectorAll("#blkbtns [data-t]").forEach(x=>x.onclick=async()=>{ try{ paintBlocking(await ph("/dns/blocking","POST",{blocking:false, timer:Number(x.dataset.t)})); toast("Bloqueo pausado"); }catch(e){ toast(e.message,true);} });
+}
+async function loadHistory(){
+  const cv = $("#hist"); if(!cv) return;
+  try{
+    const h = arr(g(await ph("/history"),"history"));
+    drawArea(cv, h.map(x=>({t:g(x,"timestamp"), a:Number(g(x,"total"))||0, b:Number(g(x,"blocked"))||0})));
+  }catch(e){ cv.replaceWith(Object.assign(document.createElement("div"),{className:"empty",textContent:e.message})); }
+}
+function drawArea(cv, data){
+  const dpr = window.devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr; const c = cv.getContext("2d"); c.scale(dpr,dpr);
+  if(!data.length){ c.fillStyle="#6a6a6a"; c.fillText("Sin datos", 10, 20); return; }
+  const pb = 20, top = 10, max = Math.max(...data.map(d=>d.a), 1), n = data.length;
+  const X = i => n===1 ? W/2 : i*(W-2)/(n-1)+1, Y = v => top+(H-pb-top)*(1-v/max);
+  const path = (key)=>{ c.beginPath(); data.forEach((d,i)=>{ const x=X(i), y=Y(d[key]); if(i===0) c.moveTo(x,y); else { const px=X(i-1), py=Y(data[i-1][key]), mx=(px+x)/2; c.bezierCurveTo(mx,py,mx,y,x,y); } }); };
+  // total
+  path("a"); c.lineTo(X(n-1),H-pb); c.lineTo(X(0),H-pb); c.closePath();
+  let gr = c.createLinearGradient(0,top,0,H-pb); gr.addColorStop(0,"rgba(255,255,255,.10)"); gr.addColorStop(1,"rgba(255,255,255,0)"); c.fillStyle=gr; c.fill();
+  path("a"); c.strokeStyle="#5a5a5a"; c.lineWidth=1.5; c.stroke();
+  // bloqueadas
+  path("b"); c.lineTo(X(n-1),H-pb); c.lineTo(X(0),H-pb); c.closePath();
+  gr = c.createLinearGradient(0,top,0,H-pb); gr.addColorStop(0,"rgba(225,6,0,.55)"); gr.addColorStop(1,"rgba(225,6,0,0)"); c.fillStyle=gr; c.fill();
+  path("b"); c.strokeStyle="#ff2a1f"; c.lineWidth=2; c.shadowColor="rgba(225,6,0,.8)"; c.shadowBlur=10; c.stroke(); c.shadowBlur=0;
+  c.fillStyle="#5f5f5f"; c.font="11px Segoe UI";
+  [0, Math.floor(n/2), n-1].forEach(i=>{ const t=new Date(data[i].t*1000); const s=t.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}); c.fillText(s, Math.min(Math.max(X(i)-14,0), W-34), H-4); });
+}
+function drawBars(cv, data){
+  const dpr = window.devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr; const c = cv.getContext("2d"); c.scale(dpr,dpr);
+  if(!data.length){ c.fillStyle="#9a9a9a"; c.fillText("Sin datos", 10, 20); return; }
+  const max = Math.max(...data.map(d=>d.a), 1), pb = 18, bw = W/data.length;
+  c.strokeStyle="#262626"; c.beginPath(); c.moveTo(0,H-pb+.5); c.lineTo(W,H-pb+.5); c.stroke();
+  data.forEach((d,i)=>{
+    const x = i*bw, ha = (d.a/max)*(H-pb-16), hb = (d.b/max)*(H-pb-16);
+    c.fillStyle="#4a4a4a"; c.fillRect(x+.5, H-pb-ha, Math.max(bw-1,1), ha-hb);
+    c.fillStyle="#e10600"; c.fillRect(x+.5, H-pb-hb, Math.max(bw-1,1), hb);
+  });
+  c.fillStyle="#9a9a9a"; c.font="11px Segoe UI";
+  [0, Math.floor(data.length/2), data.length-1].forEach(i=>{ const t=new Date(data[i].t*1000); const s=t.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}); c.fillText(s, Math.min(i*bw, W-32), H-4); });
+  c.fillText(fmt(max), 4, 12);
+}
+async function phGravity(btn){
+  if(btn) btn.disabled = true; toast("Actualizando listas… puede tardar un minuto");
+  try{ await ph("/action/gravity","POST"); toast("Listas actualizadas"); }catch(e){ toast(e.message,true); }
+  if(btn) btn.disabled = false;
+}
+async function routerReboot(){
+  if(!confirm("¿Reiniciar el router? Toda la casa se quedará sin Internet 2‑3 minutos.")) return;
+  try{ await api("/api/router/reboot",{}); toast("Reiniciando el router…"); }catch(e){ toast(e.message,true); }
+}
+
+// ---------- Dispositivos (modo genérico: cualquier router) ----------
+// Bloqueo universal vía Pi‑hole: un grupo "Draco-bloqueados" con un regex .* en la denylist;
+// el cliente se mete en ese grupo y se le corta el DNS (no se le expulsa del Wi‑Fi).
+const PH_GRP = "Draco-bloqueados";
+async function phBlockedGroup(create){
+  let groups = arr(g(await ph("/groups"),"groups"));
+  let grp = groups.find(x=>g(x,"name")===PH_GRP);
+  if(!grp && create){
+    await ph("/groups","POST",{name:PH_GRP, comment:"Dispositivos bloqueados por Draco", enabled:true});
+    groups = arr(g(await ph("/groups"),"groups")); grp = groups.find(x=>g(x,"name")===PH_GRP);
+    const gid0 = g(grp,"id");
+    // regex que bloquea todo, solo para ese grupo
+    await ph("/domains/deny/regex","POST",{domain:".*", comment:"Draco: bloqueo total", groups:[gid0], enabled:true}).catch(()=>{});
+  }
+  return grp;
+}
+async function phBlockedClients(){
+  const grp = await phBlockedGroup(false); if(!grp) return [];
+  const gid = g(grp,"id");
+  return arr(g(await ph("/clients"),"clients")).filter(c=>arr(g(c,"groups")).includes(gid));
+}
+async function phBlockClient(target, block){
+  target = String(target||"").trim(); if(!target) return;
+  if(block){
+    const grp = await phBlockedGroup(true); const gid = g(grp,"id");
+    const exists = arr(g(await ph("/clients"),"clients")).some(c=>String(g(c,"client")).toLowerCase()===target.toLowerCase());
+    if(exists) await ph("/clients/"+encodeURIComponent(target),"PUT",{groups:[gid], comment:"Bloqueado por Draco"});
+    else await ph("/clients","POST",{client:target, groups:[gid], comment:"Bloqueado por Draco"});
+  } else {
+    await ph("/clients/"+encodeURIComponent(target),"DELETE").catch(async()=>{ await ph("/clients/"+encodeURIComponent(target),"PUT",{groups:[0], comment:""}); });
+  }
+  _phcache.clear();
+}
+views.dispositivosGeneric = async ()=>{
+  mount(`<div class="row between"><div><h1>Dispositivos</h1><p class="sub">Router no reconocido: Draco los detecta escaneando tu red desde este PC y cruza los datos con el Pi‑hole. El bloqueo se hace por Pi‑hole (corta el Internet del dispositivo, no lo expulsa del Wi‑Fi).</p></div>
+    <div class="row"><input id="q" placeholder="Buscar nombre, IP o MAC" style="width:240px"><button class="btn" id="rl">Volver a escanear</button></div></div>
+    <div class="card" style="margin-bottom:14px;border-color:#5a3a12;background:#20160a"><b>Modo genérico</b> <span class="muted">${esc(routerKindReason||"no se detectó un router Sagemcom F@st 5657")}. Las pestañas de Wi‑Fi y Router avanzado no están disponibles con este router.</span></div>
+    <div class="card" style="margin-bottom:14px"><div class="row between"><h2 style="margin:0">Bloqueados (vía Pi‑hole)</h2><span class="muted" id="blcount"></span></div><div id="blist" style="margin-top:10px"><div class="muted">Cargando…</div></div></div>
+    <div class="card"><div id="devs" class="empty">Escaneando la red… (unos segundos)</div></div>`);
+  let scan = [], blocked = [];
+  const blockedSet = ()=> new Set(blocked.map(c=>String(g(c,"client")).toLowerCase()));
+  const isBlk = d => { const s=blockedSet(); return s.has(String(d.ip).toLowerCase()) || (d.mac && s.has(String(d.mac).toLowerCase())); };
+  const render = ()=>{
+    const q = ($("#q").value||"").toLowerCase();
+    const counts = {}; (cache.phClients||[]).forEach(c=>counts[g(c,"ip")] = g(c,"count"));
+    const names = {}; (cache.phClients||[]).forEach(c=>{ if(g(c,"name")) names[g(c,"ip")] = g(c,"name"); });
+    const rows = scan.filter(d=>!q || [d.host,d.ip,d.mac].join(" ").toLowerCase().includes(q));
+    $("#devs").className = rows.length?"scroll":"empty";
+    $("#devs").innerHTML = rows.length ? `<table><tr><th>Nombre</th><th>IP</th><th>MAC</th><th>Consultas Pi‑hole</th><th>Estado</th><th></th></tr>
+      ${rows.map(d=>{ const nm=d.host||names[d.ip]||"(sin nombre)"; const c=counts[d.ip]; const blk=isBlk(d);
+        return `<tr><td>${esc(nm)}${d.self?' <span class="pill p-red">este PC</span>':""}</td><td class="mono">${esc(d.ip)}</td><td class="mono">${esc(d.mac||"—")}</td>
+        <td>${c!=null?fmt(c):'<span class="muted">—</span>'}</td>
+        <td>${blk?'<span class="pill p-red">Internet bloqueado</span>':d.online?'<span class="pill p-green">Activo</span>':'<span class="pill p-grey">Inactivo</span>'}</td>
+        <td>${d.self?"":blk?`<button class="btn sm" data-unblock="${esc(d.ip)}">Desbloquear</button>`:`<button class="btn sm danger" data-block="${esc(d.ip)}" data-mac="${esc(d.mac||"")}" data-name="${esc(nm)}">Bloquear Internet</button>`}</td></tr>`;}).join("")}</table>` : "No se detectaron dispositivos. Pulsa 'Volver a escanear'.";
+    const total = blocked.length;
+    $("#blcount").textContent = total ? `${total} dispositivo${total>1?"s":""}` : "";
+    $("#blist").innerHTML = total ? `<table><tr><th>Cliente (IP o MAC)</th><th>Comentario</th><th></th></tr>${blocked.map(c=>`<tr>
+      <td class="mono">${esc(g(c,"client"))}</td><td class="muted">${esc(g(c,"comment")||"")}</td>
+      <td><button class="btn sm" data-unblock="${esc(g(c,"client"))}">Desbloquear</button></td></tr>`).join("")}</table>`
+      : '<div class="muted">No hay ningún dispositivo bloqueado.</div>';
+    $("#devs").querySelectorAll("[data-block]").forEach(b=>b.onclick=async()=>{
+      if(!confirm(`¿Bloquear el Internet de "${b.dataset.name}" (${b.dataset.block}) vía Pi‑hole? Dejará de resolver dominios hasta que lo desbloquees. (No lo echa del Wi‑Fi, y si usa otro DNS podría esquivarlo.)`)) return;
+      b.disabled=true; try{ await phBlockClient(b.dataset.block, true); toast("Internet bloqueado"); await loadBlocked(); render(); }catch(e){ toast(e.message,true);} b.disabled=false; });
+    document.querySelectorAll("[data-unblock]").forEach(b=>b.onclick=async()=>{
+      b.disabled=true; try{ await phBlockClient(b.dataset.unblock, false); toast("Desbloqueado"); await loadBlocked(); render(); }catch(e){ toast(e.message,true);} b.disabled=false; });
+  };
+  const loadBlocked = async ()=>{ try{ blocked = await phBlockedClients(); }catch(e){ blocked=[]; $("#blist").innerHTML=`<div class="muted">No se pudo leer el Pi‑hole: ${esc(e.message)}</div>`; } };
+  const load = async ()=>{
+    try{ scan = arr(g(await api("/api/net/scan"),"devices")); render(); }
+    catch(e){ $("#devs").outerHTML=`<div id="devs">${errBox(e)}</div>`; }
+    ph("/stats/top_clients?count=200").then(d=>{ cache.phClients = arr(g(d,"clients")); render(); }).catch(()=>{});
+    await loadBlocked(); render();
+  };
+  $("#q").oninput = render; $("#rl").onclick = load;
+  load();
+};
+
+// ---------- Dispositivos ----------
+views.dispositivos = async ()=>{
+  if(isGeneric()){ return views.dispositivosGeneric(); }
+  mount(`<div class="row between"><div><h1>Dispositivos</h1><p class="sub">Todo lo que el router conoce, con sus consultas al Pi‑hole. Los dispositivos en la lista negra no pueden conectarse al Wi‑Fi ni tienen Internet hasta que los quites.</p></div>
+    <div class="row"><input id="q" placeholder="Buscar nombre, IP o MAC" style="width:240px"><label class="row muted"><input type="checkbox" id="onlyact" checked> Solo activos</label><button class="btn" id="rl">Actualizar</button></div></div>
+    <div class="card" style="margin-bottom:14px"><div class="row between"><h2 style="margin:0">Lista negra</h2><span class="muted" id="blcount"></span></div><div id="blist" style="margin-top:10px"></div></div>
+    <div class="card"><div id="devs" class="empty">Cargando…</div></div>`);
+  const render = ()=>{
+    const q = $("#q").value.toLowerCase(), only = $("#onlyact").checked;
+    const hs = (cache.hosts||[]).filter(h=>!only||truthy(g(h,"active"))).filter(h=>!q||[hostName(h),g(h,"ipAddress"),g(h,"physAddress")].join(" ").toLowerCase().includes(q));
+    const counts = {}; (cache.phClients||[]).forEach(c=>counts[g(c,"ip")] = g(c,"count"));
+    hs.sort((a,b)=>(truthy(g(b,"active"))-truthy(g(a,"active"))) || String(g(a,"ipAddress")).localeCompare(String(g(b,"ipAddress")),undefined,{numeric:true}));
+    $("#devs").className = hs.length?"scroll":"empty";
+    $("#devs").innerHTML = hs.length ? `<table><tr><th>Nombre</th><th>IP</th><th>MAC</th><th>Conexión</th><th>IP asignada por</th><th>Consultas Pi‑hole</th><th>Estado</th><th></th></tr>
+      ${hs.map(h=>{ const ip=g(h,"ipAddress"); const c=counts[ip];
+        return `<tr><td>${esc(hostName(h))}<div class="muted" style="font-size:11.5px">${esc(g(h,"detectedDeviceType")||"")}</div></td>
+        <td class="mono">${esc(ip)}</td><td class="mono">${esc(g(h,"physAddress"))}</td><td>${esc(connType(h))}</td>
+        <td>${esc(g(h,"addressSource")||"")}</td>
+        <td>${c!=null?fmt(c):'<span class="muted" title="Este dispositivo no aparece en el Pi-hole: probablemente no lo usa como DNS">—</span>'}</td>
+        <td>${isBlocked(h)?'<span class="pill p-red">En lista negra</span>':truthy(g(h,"active"))?'<span class="pill p-green">Activo</span>':'<span class="pill p-grey">Inactivo</span>'}</td>
+        <td>${isBlocked(h)?`<button class="btn sm" data-unblock="${esc(g(h,"uid"))}">Quitar de la lista negra</button>`:`<button class="btn sm danger" data-block="${esc(g(h,"uid"))}">Añadir a lista negra</button>`}</td></tr>`;}).join("")}</table>` : "No hay dispositivos que mostrar.";
+    const known = new Set((cache.hosts||[]).map(h=>normMac(g(h,"physAddress"))));
+    const unknownMacs = cache.mf ? [...new Set(cache.mf.deny.flatMap(n=>cache.mf.bands[n].list))].filter(m=>!known.has(m)) : [];
+    const bl = (cache.hosts||[]).filter(isBlocked);
+    const mf = cache.mf, hint = !mf ? "" : mf.deny.length===2 ? '<p class="muted" style="margin:0 0 8px">Los dispositivos de la lista negra no pueden conectarse al Wi‑Fi (2,4 y 5 GHz) ni tienen Internet.</p>'
+      : mf.deny.length===1 ? `<p style="margin:0 0 8px;color:#ff9a5c">Solo la banda de ${esc(mf.deny[0])} tiene el filtro MAC en modo Deny: por la otra podrían conectarse (sin Internet). En la web del router, Wi‑Fi → MAC Filter, pon "Deny" también en la otra banda.</p>`
+      : '<p style="margin:0 0 8px;color:#ff9a5c">El filtro MAC del router no está en modo "Deny": los dispositivos de la lista negra podrán conectarse al Wi‑Fi, pero sin Internet. Para echarlos del Wi‑Fi, en la web del router ve a Wi‑Fi → MAC Filter y pon "Deny" en 2,4 y 5 GHz.</p>';
+    const total = bl.length + unknownMacs.length;
+    $("#blcount").textContent = total ? `${total} dispositivo${total>1?"s":""}` : "";
+    $("#blist").innerHTML = hint + (total ? `<table><tr><th>Nombre</th><th>MAC</th><th>Última IP</th><th>Ahora</th><th></th></tr>${bl.map(h=>`<tr>
+        <td>${esc(hostName(h))}</td><td class="mono">${esc(g(h,"physAddress"))}</td><td class="mono">${esc(g(h,"ipAddress"))}</td>
+        <td>${truthy(g(h,"active"))?'<span class="pill p-red">Conectado sin Internet</span>':'<span class="pill p-grey">No conectado</span>'}</td>
+        <td><button class="btn sm" data-unblock="${esc(g(h,"uid"))}">Quitar de la lista negra</button></td></tr>`).join("")}
+        ${unknownMacs.map(m=>`<tr><td class="muted">(dispositivo desconocido)</td><td class="mono">${esc(m)}</td><td>—</td><td><span class="pill p-grey">No conectado</span></td>
+        <td><button class="btn sm" data-unmac="${esc(m)}">Quitar de la lista negra</button></td></tr>`).join("")}</table>`
+      : '<div class="muted">No hay ningún dispositivo en la lista negra.</div>');
+    $("#blist").querySelectorAll("[data-unblock]").forEach(b=>b.onclick=()=>setBlocked(b.dataset.unblock,false,b));
+    $("#blist").querySelectorAll("[data-unmac]").forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await mfUpdate(b.dataset.unmac,false); toast("Quitado de la lista negra"); render(); }catch(e){ toast(e.message,true);} b.disabled=false; });
+    $("#devs").querySelectorAll("[data-block]").forEach(b=>b.onclick=()=>setBlocked(b.dataset.block,true,b));
+    $("#devs").querySelectorAll("[data-unblock]").forEach(b=>b.onclick=()=>setBlocked(b.dataset.unblock,false,b));
+  };
+  const load = async (fresh)=>{
+    if(fresh){ rfresh(); }
+    try{
+      const [hs] = await rget(["Device/Hosts/Hosts"]); if(hs.error) throw new Error(hs.error);
+      cache.hosts = arr(hs.value);
+      render(); // muestra la tabla ya, sin esperar al filtro MAC ni al Pi-hole
+      // en segundo plano: filtro MAC (para la lista negra) y consultas del Pi-hole
+      loadMF().then(()=>render()).catch(()=>{});
+      ph("/stats/top_clients?count=200").then(d=>{ cache.phClients = arr(g(d,"clients")); render(); }).catch(()=>{ cache.phClients = []; });
+    }catch(e){ $("#devs").outerHTML = `<div id="devs">${errBox(e)}</div>`; }
+  };
+  setBlocked = async (uid, block, btn)=>{
+    const h = (cache.hosts||[]).find(x=>String(g(x,"uid"))===String(uid)); if(!h) return;
+    const name = hostName(h), ip = g(h,"ipAddress");
+    const cfg = await api("/api/config"); const phIP = (cfg.pihole_url||"").replace(/^https?:\/\//,"").replace(/[:/].*$/,"");
+    if(block){
+      let msg = (cache.mf && cache.mf.deny.length)
+        ? `¿Añadir "${name}" (${ip}) a la lista negra? Se le echará del Wi‑Fi y no podrá volver a conectarse ni tendrá Internet hasta que lo quites de la lista.`
+        : `¿Añadir "${name}" (${ip}) a la lista negra? Se quedará sin Internet, aunque se reconecte, hasta que lo quites de la lista.`;
+      if(ip===phIP) msg = `¡Cuidado! "${name}" es la Raspberry del Pi‑hole: si la desconectas, TODA la casa se quedará sin DNS (sin Internet).\n\n¿Seguro?`;
+      if(!confirm(msg)) return;
+    }
+    const keyOf = n => { const k = Object.keys(h).find(x=>nk(x)===nk(n)); return k ? k[0].toUpperCase()+k.slice(1) : null; };
+    const base = `Device/Hosts/Hosts/Host[@uid='${uid}']/`;
+    const setMany = async items => { for(let k=0;k<items.length;k+=24) await api("/api/router/setmany", {items:items.slice(k,k+24)}); };
+    const sched = (on) => { const it=[]; for(let d=1; d<=7; d++) for(let hh=0; hh<24; hh++) it.push([`${base}BlacklistedSchedule/ManagementDay[@uid='${d}']/Hours${hh}`, on?"true":"false"]); return it; };
+    const allSched = hh => { const d = g(hh,"blacklistedSchedule"); return Array.isArray(d) && d.length && d.every(x=>Array.from({length:24},(_,k)=>truthy(g(x,"Hours"+k))).every(Boolean)); };
+    const reread = async ()=>{ const [r] = await rget([`Device/Hosts/Hosts/Host[@uid='${uid}']`]); const nh = unwrap(r.value); if(nh && typeof nh==="object" && !Array.isArray(nh)) Object.assign(h, nh); };
+    btn.disabled = true;
+    try{
+      await loadMF();
+      await mfUpdate(g(h,"physAddress"), block);
+      if(block){
+        const [m] = await rget(["Device/Hosts/MasterBlacklistEnable"]);
+        if(!m.error && !truthy(m.value)) await rset("Device/Hosts/MasterBlacklistEnable", "true");
+        // 1º: bloqueo manual, sin horario
+        await setMany([[base+"BlacklistEnable","true"],[base+"BlacklistedAccordingToSchedule","false"],[base+"Blacklisted","true"]]);
+        await new Promise(r=>setTimeout(r,1500)); await reread();
+        // 2º: si el router solo respeta el horario, se bloquean las 24 h de los 7 días (como el control parental de su web)
+        if(!isBlocked(h)){
+          await setMany([[base+"BlacklistedAccordingToSchedule","true"]]);
+          await setMany(sched(true));
+          await new Promise(r=>setTimeout(r,1500)); await reread();
+        }
+      } else {
+        const items = [[base+"Blacklisted","false"],[base+"BlacklistEnable","false"]];
+        await setMany(items);
+        if(allSched(h)) await setMany(sched(false));
+        await setMany([[base+"BlacklistedAccordingToSchedule","true"]]);
+        await new Promise(r=>setTimeout(r,1500));
+      }
+      const [r] = await rget([`Device/Hosts/Hosts/Host[@uid='${uid}']`]);
+      const nh = unwrap(r.value);
+      if(nh && typeof nh==="object" && !Array.isArray(nh)){ Object.assign(h, nh); }
+      await loadMF();
+      if(isBlocked(h)===block) toast(block?`${name} añadido a la lista negra`:`${name} quitado de la lista negra`);
+      else toast("El router aceptó la orden pero no refleja el cambio. Comprueba en el dispositivo si sigue teniendo Internet.", true);
+      render();
+    }catch(e){ toast(e.message,true); }
+    btn.disabled = false;
+  };
+  $("#q").oninput = render; $("#onlyact").onchange = render; $("#rl").onclick = ()=>load(true);
+  load();
+};
+
+// ---------- Wi‑Fi ----------
+views.wifi = async ()=>{
+  if(isGeneric()){ mount(`<h1>Wi‑Fi</h1><div class="card empty">Esta pestaña necesita el router <b>Sagemcom F@st 5657</b>.<br><span class="muted">Con tu router (${esc(routerKindReason||"no reconocido")}) no se pueden leer ni cambiar canales o SSID desde Draco. El resto (Dispositivos, Pi‑hole, VPN, Tor y Diagnóstico) funciona igual.</span></div>`); return; }
+  mount(`<h1>Wi‑Fi</h1><p class="sub">Canales, ancho de banda y nombres de red del router. Los cambios cortan el Wi‑Fi unos segundos.</p>
+    <div class="card"><h2>Radios</h2><div id="radios" class="empty">Cargando…</div></div>
+    <div class="card" style="margin-top:14px"><h2>Redes (SSID)</h2><div id="ssids" class="empty">Cargando…</div></div>
+    <div class="card" style="margin-top:14px"><div class="row between"><h2>Redes vecinas (vistas desde este PC)</h2><span class="muted">Se rellena al ejecutar un diagnóstico</span></div><div id="scan"></div></div>`);
+  try{
+    const [rad, ss] = await rget(["Device/WiFi/Radios","Device/WiFi/SSIDs"]);
+    if(rad.error) throw new Error(rad.error);
+    const radios = arr(rad.value);
+    $("#radios").className=""; $("#radios").innerHTML = `<table><tr><th>Banda</th><th>Estado</th><th>Canal actual</th><th>Canal automático</th><th>Canal fijo</th><th>Ancho de canal</th><th>Estándar</th><th></th></tr>
+    ${radios.map(r=>{ const uid=g(r,"uid"), band=String(g(r,"operatingFrequencyBand")||g(r,"alias")||""), is24=band.startsWith("2"),
+      chans = is24?[1,2,3,4,5,6,7,8,9,10,11,12,13]:[36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136,140],
+      bwOpts = is24?["20MHz","40MHz","Auto"]:["20MHz","40MHz","80MHz","160MHz","Auto"], bw=String(g(r,"operatingChannelBandwidth")||"");
+      return `<tr data-uid="${esc(uid)}"><td><b>${esc(band)}</b></td><td>${truthy(g(r,"enable"))?'<span class="pill p-green">Activa</span>':'<span class="pill p-grey">Apagada</span>'} <span class="muted">${esc(g(r,"status")||"")}</span></td>
+      <td>${esc(g(r,"channel"))}</td>
+      <td><select data-k="AutoChannelEnable"><option value="true" ${truthy(g(r,"autoChannelEnable"))?"selected":""}>Sí</option><option value="false" ${!truthy(g(r,"autoChannelEnable"))?"selected":""}>No</option></select></td>
+      <td><select data-k="Channel">${chans.map(c=>`<option ${Number(g(r,"channel"))===c?"selected":""}>${c}</option>`).join("")}</select></td>
+      <td><select data-k="OperatingChannelBandwidth">${(bwOpts.includes(bw)?bwOpts:[bw,...bwOpts]).map(o=>`<option ${o===bw?"selected":""}>${esc(o)}</option>`).join("")}</select></td>
+      <td class="muted">${esc(g(r,"operatingStandards")||"")}</td>
+      <td><button class="btn sm pri" data-apply>Aplicar</button></td></tr>`;}).join("")}</table>
+      <p class="muted" style="margin-bottom:0">Consejo: 2,4 GHz → canal 1, 6 u 11 con 20 MHz. 5 GHz → 80 MHz. Para fijar un canal pon "Canal automático: No".</p>`;
+    $("#radios").querySelectorAll("[data-apply]").forEach(b=>b.onclick=async()=>{
+      const tr=b.closest("tr"), uid=tr.dataset.uid, base=`Device/WiFi/Radios/Radio[@uid='${uid}']/`;
+      if(!confirm("Se aplicarán los cambios en esta radio y el Wi‑Fi se cortará unos segundos. ¿Seguir?")) return;
+      b.disabled=true;
+      try{
+        const auto = tr.querySelector('[data-k="AutoChannelEnable"]').value;
+        await rset(base+"AutoChannelEnable", auto);
+        if(auto==="false") await rset(base+"Channel", tr.querySelector('[data-k="Channel"]').value);
+        await rset(base+"OperatingChannelBandwidth", tr.querySelector('[data-k="OperatingChannelBandwidth"]').value);
+        toast("Cambios aplicados"); setTimeout(()=>show("wifi"), 4000);
+      }catch(e){ toast(e.message,true); }
+      b.disabled=false;
+    });
+    const ssids = arr(ss.value);
+    $("#ssids").className=""; $("#ssids").innerHTML = ssids.length?`<table><tr><th>Nombre de red</th><th>Radio</th><th>Activa</th><th></th></tr>
+      ${ssids.map(s=>`<tr data-uid="${esc(g(s,"uid"))}"><td><input value="${esc(g(s,"SSID"))}" data-k="SSID" style="width:240px"></td><td class="mono muted">${esc(g(s,"lowerLayers")||"")}</td>
+      <td><div class="toggle ${truthy(g(s,"enable"))?"on":""}" data-tg></div></td><td><button class="btn sm pri" data-save>Guardar nombre</button></td></tr>`).join("")}</table>`:"El router no devuelve SSIDs.";
+    $("#ssids").querySelectorAll("tr[data-uid]").forEach(tr=>{
+      const base=`Device/WiFi/SSIDs/SSID[@uid='${tr.dataset.uid}']/`;
+      tr.querySelector("[data-save]").onclick=async()=>{ if(!confirm("Al cambiar el nombre todos los dispositivos tendrán que reconectarse. ¿Seguir?")) return; try{ await rset(base+"SSID", tr.querySelector('[data-k="SSID"]').value); toast("Nombre cambiado"); }catch(e){ toast(e.message,true);} };
+      const tg=tr.querySelector("[data-tg]"); tg.onclick=async()=>{ const on=!tg.classList.contains("on"); if(!on && !confirm("¿Apagar esta red? Si estás conectado a ella perderás la conexión.")) return; try{ await rset(base+"Enable", on); tg.classList.toggle("on",on); toast(on?"Red activada":"Red apagada"); }catch(e){ toast(e.message,true);} };
+    });
+  }catch(e){ $("#radios").innerHTML = errBox(e); $("#ssids").innerHTML=""; }
+  renderScan();
+};
+function renderScan(){
+  const el = $("#scan"); if(!el) return;
+  const nets = (lastDiag && lastDiag.results && lastDiag.results.wifi_scan) || [];
+  if(!nets.length){ el.innerHTML = `<div class="empty">Sin datos todavía. <a href="#" onclick="show('diag');return false">Ejecuta un diagnóstico</a>.</div>`; return; }
+  const by = {}; nets.forEach(n=>{ const k=(n.band||"")+"|"+n.channel; by[k]=(by[k]||0)+1; });
+  el.innerHTML = `<p class="muted">Redes por canal: ${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill p-grey">${esc(k.split("|")[0])} canal ${esc(k.split("|")[1])}: ${v}</span>`).join(" ")}</p>
+  <div class="scroll"><table><tr><th>Red</th><th>Banda</th><th>Canal</th><th>Señal</th></tr>${nets.sort((a,b)=>b.signal-a.signal).map(n=>`<tr><td>${esc(n.ssid||"(oculta)")}</td><td>${esc(n.band)}</td><td>${esc(n.channel)}</td><td>${esc(n.signal)} %</td></tr>`).join("")}</table></div>`;
+}
+
+// ---------- Pi‑hole ----------
+let phTab = "panel";
+views.pihole = async ()=>{
+  // La web original del Pi-hole, servida por el intermediario local del panel
+  mount(`<iframe id="phframe" src="http://127.0.0.1:8788/admin/" style="width:100%;height:100vh;border:0;display:block;background:#fff"></iframe>`);
+};
+views.vpn = async ()=>{
+  mount(`<div class="row between"><div><h1>VPN · Tailscale</h1><p class="sub">Dispositivos de tu red privada (tailnet). Se lee desde el Tailscale de este PC.</p></div>
+    <div class="row"><a class="btn" href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener" onclick="window.open(this.href);return false;">Consola de Tailscale</a><button class="btn" id="tsrl">Actualizar</button></div></div>
+    <div class="grid g4" id="tsstats" style="margin-bottom:14px"></div>
+    <div class="card"><div id="tslist" class="empty">Cargando…</div></div>`);
+  const load = async ()=>{
+    try{
+      const st = await api("/api/tailscale/status");
+      const self = st.Self||{}, peers = Object.values(st.Peer||{});
+      const all = [Object.assign({_self:true}, self), ...peers];
+      const online = all.filter(x=>x.Online).length;
+      const exit = all.find(x=>x.ExitNode);
+      $("#tsstats").innerHTML = `
+        <div class="card stat"><div class="k">Estado</div><div class="v">${g(st,"BackendState")==="Running"?"Conectado":esc(g(st,"BackendState")||"—")}</div><div class="d">este PC en el tailnet</div></div>
+        <div class="card stat"><div class="k">Dispositivos</div><div class="v">${all.length}</div><div class="d">${online} conectados ahora</div></div>
+        <div class="card stat"><div class="k">Tu IP de Tailscale</div><div class="v" style="font-size:20px">${esc((g(self,"TailscaleIPs")||["—"])[0])}</div><div class="d">${esc(g(self,"HostName")||"")}</div></div>
+        <div class="card stat"><div class="k">Nodo de salida</div><div class="v" style="font-size:20px">${exit?esc(exit.HostName):"Ninguno"}</div><div class="d">${exit?"saliendo a Internet por él":"tráfico directo"}</div></div>`;
+      const row = x=>{ const ip=(x.TailscaleIPs||[])[0]||""; const name=(x.HostName||x.DNSName||"").replace(/\..*$/,"");
+        const seen = x.Online ? '<span class="pill p-green">Conectado</span>' : (x.LastSeen && !x.LastSeen.startsWith("0001") ? `<span class="pill p-grey">${tsAgo(x.LastSeen)}</span>` : '<span class="pill p-grey">Desconectado</span>');
+        return `<tr><td>${esc(name)}${x._self?' <span class="pill p-red">este PC</span>':""}${x.ExitNode?' <span class="pill p-red">salida</span>':""}</td>
+          <td class="mono">${esc(ip)}</td><td>${esc(tsOS(x.OS))}</td><td>${seen}</td></tr>`; };
+      all.sort((a,b)=>(b.Online-a.Online)||String(a.HostName||"").localeCompare(String(b.HostName||"")));
+      $("#tslist").className = "scroll";
+      $("#tslist").innerHTML = `<table><tr><th>Dispositivo</th><th>IP Tailscale</th><th>Sistema</th><th>Estado</th></tr>${all.map(row).join("")}</table>`;
+    }catch(e){
+      $("#tsstats").innerHTML = "";
+      $("#tslist").className = "empty";
+      $("#tslist").innerHTML = `<p>No se pudo leer Tailscale en este PC.</p><p class="muted">${esc(e.message)}</p>
+        <p class="muted">Comprueba que Tailscale está instalado y conectado en este equipo. También puedes gestionarlo desde <a href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener" onclick="window.open(this.href);return false;">la consola de Tailscale</a>.</p>`;
+    }
+  };
+  $("#tsrl").onclick = load; load();
+  timer = setInterval(load, 20000);
+};
+function tsOS(o){ return ({windows:"Windows",linux:"Linux",macOS:"macOS",iOS:"iOS",android:"Android"})[o] || (o||"—"); }
+function tsAgo(iso){ const t=new Date(iso).getTime(); if(isNaN(t)) return "Desconectado"; const m=(Date.now()-t)/60000;
+  if(m<60) return `hace ${Math.max(1,Math.round(m))} min`; const h=m/60; if(h<24) return `hace ${Math.round(h)} h`; return `hace ${Math.round(h/24)} d`; }
+let torSamples = [];
+views.tor = async ()=>{
+  torSamples = [];
+  mount(`<div class="row between"><div><h1>Tor</h1><p class="sub">Salida anónima a través de la red Tor de tu Raspberry.</p></div>
+    <button class="btn" id="torrl">Comprobar ahora</button></div>
+    <div class="grid g4" id="torstats" style="margin-bottom:14px"></div>
+    <div class="card"><h2>Comprobación de salida</h2><div id="torcheck" class="empty">Comprobando… (puede tardar unos segundos)</div></div>
+    <div class="card" id="tortrafficcard" style="margin-top:14px;display:none"><div class="row between"><h2 style="margin:0">Tráfico por Tor (en vivo)</h2>
+      <div class="legend"><span><i style="background:#555"></i>Bajada <b id="tnow-d" style="color:#cfcfcf">—</b></span><span><i style="background:#e10600"></i>Subida <b id="tnow-u" style="color:#ff6b61">—</b></span></div></div>
+      <canvas id="tortraffic" style="height:180px"></canvas></div>
+    <div class="card" id="torctrlcard" style="margin-top:14px;display:none"><h2>Estadísticas (puerto de control)</h2><div id="torctrl"></div></div>`);
+  const fmtBytes = n=>{ n=Number(n)||0; const u=["B","KB","MB","GB","TB"]; let i=0; while(n>=1024&&i<u.length-1){n/=1024;i++;} return n.toFixed(i?1:0)+" "+u[i]; };
+  const fmtRate = kb=>{ if(kb>=1024) return (kb/1024).toFixed(1)+" MB/s"; if(kb>=1) return kb.toFixed(0)+" KB/s"; return (kb*1024).toFixed(0)+" B/s"; };
+  const loadCheck = async ()=>{
+    $("#torcheck").className="empty"; $("#torcheck").innerHTML="Comprobando… (puede tardar unos segundos)";
+    try{
+      const r = await api("/api/tor/check");
+      $("#torstats").innerHTML = `
+        <div class="card stat"><div class="k">Estado</div><div class="v" style="color:${r.is_tor?'#f2f2f2':'#ff3b30'}">${r.is_tor?"Por Tor":"NO es Tor"}</div><div class="d">salida comprobada</div></div>
+        <div class="card stat"><div class="k">IP de salida</div><div class="v" style="font-size:22px">${esc(r.exit_ip||"—")}</div><div class="d">nodo de salida Tor</div></div>
+        <div class="card stat"><div class="k">País de salida</div><div class="v" style="font-size:22px">${esc(r.country||"—")}</div><div class="d">por dónde sales a Internet</div></div>
+        <div class="card stat"><div class="k">Proxy SOCKS</div><div class="v" style="font-size:20px">OK</div><div class="d">la Pi responde</div></div>`;
+      $("#torcheck").className="";
+      $("#torcheck").innerHTML = r.is_tor
+        ? `<p style="color:#f2f2f2;margin:0">✓ Tu tráfico sale por Tor correctamente. Estás saliendo a Internet con la IP <b class="mono">${esc(r.exit_ip)}</b>${r.country?` (${esc(r.country)})`:""}.</p>`
+        : `<p style="color:#ff9a5c;margin:0">La conexión funciona pero la salida <b>no</b> es un nodo Tor. Revisa la configuración de Tor en la Raspberry.</p>`;
+    }catch(e){
+      $("#torstats").innerHTML="";
+      $("#torcheck").className="empty";
+      $("#torcheck").innerHTML = `<p>No se pudo comprobar la salida por Tor.</p><p class="muted">${esc(e.message)}</p>
+        <p class="muted">Lo más habitual: el SOCKS de Tor no es accesible desde este PC. Revisa la dirección y el puerto en Ajustes.</p>`;
+    }
+  };
+  const pollCtrl = async ()=>{
+    try{
+      const c = await api("/api/tor/control");
+      $("#torctrlcard").style.display="";
+      $("#torctrl").innerHTML = `<div class="grid g4">
+        <div class="card stat"><div class="k">Arranque</div><div class="v">${c.bootstrap}%</div><div class="d">${esc(c.bootstrap_msg||"")}</div></div>
+        <div class="card stat"><div class="k">Circuitos</div><div class="v">${c.circuits}</div><div class="d">rutas activas</div></div>
+        <div class="card stat"><div class="k">Descargado total</div><div class="v" style="font-size:22px">${fmtBytes(c.bytes_read)}</div></div>
+        <div class="card stat"><div class="k">Subido total</div><div class="v" style="font-size:22px">${fmtBytes(c.bytes_written)}</div></div></div>
+        <p class="muted" style="margin:10px 0 0">Versión de Tor: ${esc(c.version||"—")}</p>`;
+      // tráfico en vivo (a partir de los totales acumulados)
+      const now = Date.now()/1000;
+      torSamples.push({t:now, r:Number(c.bytes_read)||0, w:Number(c.bytes_written)||0});
+      if(torSamples.length>90) torSamples.shift();
+      const pts=[];
+      for(let i=1;i<torSamples.length;i++){ const dt=(torSamples[i].t-torSamples[i-1].t)||1;
+        pts.push({d:Math.max(0,(torSamples[i].r-torSamples[i-1].r)/dt/1024), u:Math.max(0,(torSamples[i].w-torSamples[i-1].w)/dt/1024)}); }
+      $("#tortrafficcard").style.display="";
+      if(pts.length){ const last=pts[pts.length-1]; $("#tnow-d").textContent=fmtRate(last.d); $("#tnow-u").textContent=fmtRate(last.u); }
+      drawTorTraffic($("#tortraffic"), pts);
+    }catch(e){ $("#torctrlcard").style.display="none"; $("#tortrafficcard").style.display="none"; }
+  };
+  $("#torrl").onclick = ()=>{ loadCheck(); pollCtrl(); };
+  loadCheck(); pollCtrl();
+  timer = setInterval(pollCtrl, 5000);
+};
+function drawTorTraffic(cv, pts){
+  if(!cv) return;
+  const dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr; const c=cv.getContext("2d"); c.scale(dpr,dpr);
+  const top=10, pb=6, n=pts.length;
+  if(n<2){ c.fillStyle="#6a6a6a"; c.font="12px Segoe UI"; c.fillText("Midiendo…", 8, 20); return; }
+  const max=Math.max(1,...pts.map(p=>Math.max(p.d,p.u)));
+  const X=i=> i*(W-2)/(n-1)+1, Y=v=> top+(H-pb-top)*(1-v/max);
+  const line=(key,stroke,fill)=>{ c.beginPath(); pts.forEach((p,i)=>{ const x=X(i),y=Y(p[key]); if(i===0)c.moveTo(x,y); else{const px=X(i-1),py=Y(pts[i-1][key]),mx=(px+x)/2; c.bezierCurveTo(mx,py,mx,y,x,y);} });
+    const grad=c.createLinearGradient(0,top,0,H-pb); grad.addColorStop(0,fill); grad.addColorStop(1,"rgba(0,0,0,0)");
+    const stroke2=new Path2D(); c.save(); c.lineTo(X(n-1),H-pb); c.lineTo(X(0),H-pb); c.closePath(); c.fillStyle=grad; c.fill(); c.restore();
+    c.beginPath(); pts.forEach((p,i)=>{ const x=X(i),y=Y(p[key]); if(i===0)c.moveTo(x,y); else{const px=X(i-1),py=Y(pts[i-1][key]),mx=(px+x)/2; c.bezierCurveTo(mx,py,mx,y,x,y);} });
+    c.strokeStyle=stroke; c.lineWidth=2; c.stroke(); };
+  line("d","#8a8a8a","rgba(255,255,255,.10)");
+  line("u","#e10600","rgba(225,6,0,.40)");
+  c.fillStyle="#5f5f5f"; c.font="10.5px Segoe UI"; c.fillText((max>=1024?(max/1024).toFixed(1)+" MB/s":max.toFixed(0)+" KB/s"), 4, 12);
+}
+const phViews = {};
+phViews.panel = async ()=>{
+  $("#phbody").innerHTML = `<div class="grid g4">
+    <div class="card stat"><div class="k">Consultas hoy</div><div class="v" id="s-q">…</div><div class="d" id="s-q2"></div></div>
+    <div class="card stat"><div class="k">Bloqueadas</div><div class="v" id="s-b">…</div><div class="d" id="s-b2"></div></div>
+    <div class="card"><div class="row between"><b>Bloqueo</b><div class="toggle" id="blk"></div></div>
+      <div class="row" id="blkbtns" style="margin-top:8px"><button class="btn sm" data-t="300">5 min</button><button class="btn sm" data-t="1800">30 min</button><button class="btn sm" data-t="3600">1 h</button></div>
+      <p class="muted" id="blkstate" style="margin:8px 0 0;font-size:12px"></p></div>
+    <div class="card stat"><div class="k">Raspberry</div><div class="v" id="s-sys">…</div><div class="d" id="s-sys2"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="row between"><h2>Últimas 24 h</h2><div class="legend"><span><i style="background:#555"></i>Permitidas</span><span><i style="background:#e10600"></i>Bloqueadas</span></div></div><canvas id="hist"></canvas></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>Dominios más consultados</h2><div id="tp" class="scroll"></div></div>
+    <div class="card"><h2>Dominios más bloqueados</h2><div id="tb" class="scroll"></div></div>
+    <div class="card"><h2>Clientes con más consultas</h2><div id="tc" class="scroll"></div></div>
+  </div>`;
+  loadPiholeSummary(); loadHistory();
+  const top = async (el, path, key, cols)=>{ try{ const l=arr(g(await ph(path),key)); $(el).innerHTML = l.length?`<table>${l.map(cols).join("")}</table>`:'<div class="empty">Sin datos</div>'; $(el).querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>addDomain(b.dataset.a,"exact",b.dataset.d)); }catch(e){ $(el).innerHTML=errBox(e);} };
+  top("#tp","/stats/top_domains?count=15","domains",d=>`<tr><td>${esc(g(d,"domain"))}</td><td style="text-align:right">${fmt(g(d,"count"))}</td><td><button class="btn sm" data-a="deny" data-d="${esc(g(d,"domain"))}">Bloquear</button></td></tr>`);
+  top("#tb","/stats/top_domains?blocked=true&count=15","domains",d=>`<tr><td>${esc(g(d,"domain"))}</td><td style="text-align:right">${fmt(g(d,"count"))}</td><td><button class="btn sm" data-a="allow" data-d="${esc(g(d,"domain"))}">Permitir</button></td></tr>`);
+  top("#tc","/stats/top_clients?count=15","clients",c=>`<tr><td>${esc(g(c,"name")||"")}<span class="mono muted"> ${esc(g(c,"ip"))}</span></td><td style="text-align:right">${fmt(g(c,"count"))}</td></tr>`);
+  ph("/info/system").then(s=>{ const sy=g(s,"system"); $("#s-sys").textContent = `${(Number(g(sy,"cpu","%cpu"))||0).toFixed(0)} % CPU`; $("#s-sys2").textContent=`RAM ${(Number(g(sy,"memory","ram","%used"))||0).toFixed(0)} % · encendida ${uptime(g(sy,"uptime"))}`; return ph("/info/sensors"); })
+    .then(s=>{ const t=g(s,"sensors","cpu_temp"); if(t) $("#s-sys2").textContent += ` · ${Number(t).toFixed(0)} °C`; }).catch(()=>{ $("#s-sys").textContent="—"; $("#s-sys2").textContent="Disponible en Pi‑hole v6"; });
+  timer = setInterval(loadPiholeSummary, 15000);
+};
+async function addDomain(type, kind, domain){
+  try{ await ph(`/domains/${type}/${kind}`,"POST",{domain, comment:"Añadido desde el panel", enabled:true}); toast(`${domain} → ${type==="allow"?"permitido":"bloqueado"}`); if(phTab==="dominios") phViews.dominios(); }
+  catch(e){ toast(e.message,true); }
+}
+phViews.consultas = async ()=>{
+  $("#phbody").innerHTML = `<div class="card"><div class="row between" style="margin-bottom:10px"><input id="qf" placeholder="Filtrar por dominio o cliente" style="width:280px">
+    <div class="row"><label class="row muted"><input type="checkbox" id="onlyb"> Solo bloqueadas</label><button class="btn" id="rq">Actualizar</button></div></div><div id="ql" class="scroll" style="max-height:600px">Cargando…</div></div>`;
+  let rows = [];
+  const blockedSt = s => /GRAVITY|REGEX|DENYLIST|BLACKLIST|EXTERNAL_BLOCKED|SPECIAL/.test(s);
+  const render = ()=>{
+    const f=$("#qf").value.toLowerCase(), ob=$("#onlyb").checked;
+    const l = rows.filter(q=>(!ob||blockedSt(String(g(q,"status"))))&&(!f||[g(q,"domain"),g(q,"client","ip"),g(q,"client","name")].join(" ").toLowerCase().includes(f)));
+    $("#ql").innerHTML = l.length?`<table><tr><th>Hora</th><th>Dominio</th><th>Cliente</th><th>Estado</th><th></th></tr>${l.map(q=>{ const st=String(g(q,"status")), b=blockedSt(st), d=g(q,"domain");
+      return `<tr><td class="mono muted">${new Date(g(q,"time")*1000).toLocaleTimeString("es-ES")}</td><td>${esc(d)}</td><td class="mono">${esc(g(q,"client","name")||g(q,"client","ip"))}</td>
+      <td><span class="pill ${b?"p-red":(st.includes("CACHE")?"p-blue":"p-green")}">${esc(st)}</span></td>
+      <td>${b?`<button class="btn sm" data-a="allow" data-d="${esc(d)}">Permitir</button>`:`<button class="btn sm" data-a="deny" data-d="${esc(d)}">Bloquear</button>`}</td></tr>`;}).join("")}</table>`:'<div class="empty">Sin consultas</div>';
+    $("#ql").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>addDomain(b.dataset.a,"exact",b.dataset.d));
+  };
+  const load = async ()=>{ try{ rows = arr(g(await ph("/queries?length=300"),"queries")); render(); }catch(e){ $("#ql").innerHTML=errBox(e);} };
+  $("#qf").oninput=render; $("#onlyb").onchange=render; $("#rq").onclick=load; load();
+};
+phViews.dominios = async ()=>{
+  $("#phbody").innerHTML = `<div class="card"><h2>Añadir dominio</h2><div class="row">
+    <input id="nd" placeholder="ejemplo.com o expresión regular" style="width:300px">
+    <select id="nt"><option value="deny">Bloquear</option><option value="allow">Permitir</option></select>
+    <select id="nk"><option value="exact">Exacto</option><option value="regex">Regex</option></select>
+    <button class="btn pri" id="na">Añadir</button></div></div>
+    <div class="card" style="margin-top:14px"><h2>Tus reglas</h2><div id="dl" class="scroll">Cargando…</div></div>`;
+  $("#na").onclick=()=>{ const d=$("#nd").value.trim(); if(d) addDomain($("#nt").value,$("#nk").value,d); };
+  try{
+    const l = arr(g(await ph("/domains"),"domains"));
+    $("#dl").innerHTML = l.length?`<table><tr><th>Dominio</th><th>Tipo</th><th>Estado</th><th></th></tr>${l.map(d=>`<tr><td class="mono">${esc(g(d,"domain"))}</td>
+      <td><span class="pill ${g(d,"type")==="allow"?"p-green":"p-red"}">${g(d,"type")==="allow"?"Permitido":"Bloqueado"}</span> <span class="muted">${esc(g(d,"kind"))}</span></td>
+      <td>${truthy(g(d,"enabled"))?"Activo":"Desactivado"}</td><td><button class="btn sm danger" data-t="${esc(g(d,"type"))}" data-k="${esc(g(d,"kind"))}" data-d="${esc(g(d,"domain"))}">Quitar</button></td></tr>`).join("")}</table>`:'<div class="empty">No tienes reglas propias todavía.</div>';
+    $("#dl").querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{ try{ await ph(`/domains/${b.dataset.t}/${b.dataset.k}/${encodeURIComponent(b.dataset.d)}`,"DELETE"); toast("Regla eliminada"); phViews.dominios(); }catch(e){ toast(e.message,true);} });
+  }catch(e){ $("#dl").innerHTML=errBox(e); }
+};
+phViews.listas = async ()=>{
+  $("#phbody").innerHTML = `<div class="card"><h2>Añadir lista de bloqueo</h2><div class="row"><input id="la" placeholder="https://…" style="width:480px"><button class="btn pri" id="lad">Añadir</button></div>
+    <p class="muted" style="margin-bottom:0">Recomendadas: <a href="#" data-u="https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt">HaGeZi Pro</a> ·
+    <a href="#" data-u="https://big.oisd.nl">OISD Big</a> · <a href="#" data-u="https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt">HaGeZi Threat Intelligence (malware/phishing)</a>. Tras añadir, pulsa "Actualizar listas".</p></div>
+    <div class="card" style="margin-top:14px"><h2>Listas actuales</h2><div id="ll" class="scroll">Cargando…</div></div>`;
+  document.querySelectorAll("[data-u]").forEach(a=>a.onclick=e=>{ e.preventDefault(); $("#la").value=a.dataset.u; });
+  $("#lad").onclick=async()=>{ const u=$("#la").value.trim(); if(!u) return; try{ await ph("/lists?type=block","POST",{address:u, comment:"Añadida desde el panel", enabled:true, groups:[0]}); toast("Lista añadida. Actualiza las listas para aplicarla."); phViews.listas(); }catch(e){ toast(e.message,true);} };
+  try{
+    const l = arr(g(await ph("/lists"),"lists"));
+    $("#ll").innerHTML = l.length?`<table><tr><th>Dirección</th><th>Tipo</th><th>Dominios</th><th>Estado</th><th></th></tr>${l.map(x=>`<tr><td class="mono" style="max-width:520px;word-break:break-all">${esc(g(x,"address"))}</td><td>${esc(g(x,"type"))}</td><td>${fmt(g(x,"number"))}</td>
+      <td>${truthy(g(x,"enabled"))?'<span class="pill p-green">Activa</span>':'<span class="pill p-grey">Desactivada</span>'}</td><td><button class="btn sm danger" data-a="${esc(g(x,"address"))}" data-t="${esc(g(x,"type"))}">Quitar</button></td></tr>`).join("")}</table>`:'<div class="empty">Sin listas</div>';
+    $("#ll").querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{ if(!confirm("¿Quitar esta lista?")) return; try{ await ph(`/lists/${encodeURIComponent(b.dataset.a)}?type=${b.dataset.t}`,"DELETE"); toast("Lista eliminada"); phViews.listas(); }catch(e){ toast(e.message,true);} });
+  }catch(e){ $("#ll").innerHTML=errBox(e); }
+};
+phViews.upstream = async ()=>{
+  $("#phbody").innerHTML = `<div class="grid g2"><div class="card"><h2>Rendimiento de los servidores upstream</h2><div id="ups">Cargando…</div></div>
+    <div class="card"><h2>Servidores configurados</h2><div id="cfgu">Cargando…</div>
+    <div class="row" style="margin-top:10px"><select id="preset"><option value="">Elegir preset…</option><option value="1.1.1.1,1.0.0.1">Cloudflare</option><option value="9.9.9.9,149.112.112.112">Quad9 (bloquea malware)</option><option value="8.8.8.8,8.8.4.4">Google</option><option value="127.0.0.1#5335">Unbound local (si lo tienes instalado)</option></select><button class="btn pri" id="sv">Guardar</button></div></div></div>`;
+  try{ const l=arr(g(await ph("/stats/upstreams"),"upstreams"));
+    $("#ups").innerHTML = `<table><tr><th>Servidor</th><th>Consultas</th><th>Tiempo de respuesta</th></tr>${l.map(u=>`<tr><td>${esc(g(u,"name")||"")} <span class="mono muted">${esc(g(u,"ip"))}</span></td><td>${fmt(g(u,"count"))}${esc(g(u,"unit")||"")}</td><td>${g(u,"statistics","response")!=null?(Number(g(u,"statistics","response"))*1000).toFixed(1)+" ms":"—"}</td></tr>`).join("")}</table>`;
+  }catch(e){ $("#ups").innerHTML=errBox(e); }
+  try{ const c=await ph("/config/dns/upstreams"); const l=g(c,"config","dns","upstreams")||[]; $("#cfgu").innerHTML = `<div class="mono">${l.map(esc).join("<br>")||"—"}</div>`; }
+  catch(e){ $("#cfgu").innerHTML=errBox(e); }
+  $("#sv").onclick=async()=>{ const v=$("#preset").value; if(!v) return; if(!confirm("¿Cambiar los DNS upstream del Pi-hole a "+v+"?")) return;
+    try{ await ph("/config","PATCH",{config:{dns:{upstreams:v.split(",")}}}); toast("Upstreams guardados"); phViews.upstream(); }catch(e){ toast(e.message,true);} };
+};
+
+// ---------- Diagnóstico ----------
+let lastDiag = null;
+views.diag = async ()=>{
+  mount(`<div class="row between"><div><h1>Diagnóstico de red</h1><p class="sub">Analiza este PC, el Wi‑Fi, la latencia, los DNS, el router y el Pi‑hole, y te dice qué mejorar.</p></div>
+    <div class="row"><label class="row muted"><input type="checkbox" id="spd" checked> Incluir test de velocidad (~20 s)</label><button class="btn pri" id="run">Ejecutar diagnóstico</button></div></div>
+    <div class="card" id="prog" style="margin-bottom:14px"><div class="row between"><b id="step">Listo para empezar</b><span class="muted" id="pct"></span></div><div class="bar" style="margin-top:8px"><div id="pb" style="width:0"></div></div></div>
+    <div id="out"></div>`);
+  api("/api/config").then(c=>{ window.__contracted = c.contracted_mbps||0; }).catch(()=>{});
+  $("#run").onclick = async ()=>{ try{ await api("/api/diag/start",{speed:$("#spd").checked}); poll(); }catch(e){ toast(e.message,true);} };
+  const poll = async ()=>{
+    try{ const s = await api("/api/diag/status"); paint(s); if(s.state==="running" && current==="diag") setTimeout(poll, 1000); }catch(e){ toast(e.message,true); }
+  };
+  const paint = s=>{
+    if(!$("#step")) return;
+    if(s.state==="idle"){ return; }
+    lastDiag = s;
+    $("#step").textContent = s.step; $("#pct").textContent = s.progress+" %"; $("#pb").style.width = s.progress+"%";
+    $("#run").disabled = s.state==="running";
+    renderDiag(s);
+  };
+  poll();
+};
+// ---------- Dashboards del diagnóstico ----------
+function gaugeSVG(val, max, label, unit, opts={}){
+  // semicírculo de 180º
+  const R=80, C=Math.PI*R, k=Math.max(0,Math.min(1,(val||0)/max)), id="g"+Math.random().toString(36).slice(2,8);
+  return `<div class="gauge"><svg viewBox="0 0 200 118"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#7a0300"/><stop offset="1" stop-color="#ff2a1f"/></linearGradient></defs>
+    <path d="M20 100 A80 80 0 0 1 180 100" class="g-bg"/>
+    <path d="M20 100 A80 80 0 0 1 180 100" class="g-fg" stroke="url(#${id})" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-k)}"/></svg>
+    <div class="g-v">${val==null||isNaN(val)?"—":esc(opts.fmt?opts.fmt(val):Math.round(val))}<span>${esc(unit||"")}</span></div><div class="lbl">${esc(label)}</div>${opts.sub?`<div class="g-sub">${esc(opts.sub)}</div>`:""}</div>`;
+}
+function hbars(items, unit, opts={}){
+  const max = Math.max(opts.max||0, ...items.map(x=>x.v||0), 1);
+  return `<div class="hb">${items.map(x=>{ const w = x.v==null?0:Math.max(2, 100*x.v/max); const bad = opts.bad && x.v!=null && x.v>opts.bad;
+    return `<div class="hb-row"><div class="hb-l">${esc(x.l)}${x.s?`<span>${esc(x.s)}</span>`:""}</div><div class="hb-t"><div class="hb-f ${bad?"bad":""} ${x.dim?"dim":""}" style="width:${w}%"></div></div><div class="hb-v">${x.v==null?(x.na||"—"):esc((opts.fmt||(v=>v.toFixed(1)))(x.v))+" "+esc(unit)}</div></div>`; }).join("")}</div>`;
+}
+function healthScore(f){
+  let sc = 100; f.forEach(x=>{ sc -= x.sev==="alto"?18 : x.sev==="medio"?7 : x.sev==="bajo"?3 : 0; }); return Math.max(0,Math.min(100,sc));
+}
+function renderDiag(s){
+  const r = s.results||{}, f = s.findings||[];
+  const sevName = {alto:"Importante",medio:"Mejorable",bajo:"Menor",info:"Info",ok:"Correcto"}, sevPill={alto:"p-red",medio:"p-amber",bajo:"p-blue",info:"p-grey",ok:"p-green"};
+  const n = k=>f.filter(x=>x.sev===k).length;
+  let html = "";
+  if(s.state==="done"){
+    const sc = healthScore(f), word = sc>=85?"Excelente":sc>=65?"Buena":sc>=40?"Mejorable":"Mala";
+    html += `<div class="hero" style="margin-bottom:18px">
+      <div class="ring-wrap"><svg class="ring" viewBox="0 0 200 200"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b2f"/><stop offset="1" stop-color="#9e0400"/></linearGradient></defs>
+        <circle class="ring-bg" cx="100" cy="100" r="86"/><circle id="scoreRing" class="ring-fg" style="stroke:url(#rg2)" cx="100" cy="100" r="86" stroke-dasharray="540.35" stroke-dashoffset="540.35"/></svg>
+        <div class="ring-c"><div class="big" id="scoreTxt">0</div><div class="lbl">salud · ${word}</div></div></div>
+      <div class="hero-stats">
+        <div><div class="lbl">Importantes</div><div class="huge red">${n("alto")}</div><div class="d">arreglar primero</div></div>
+        <div><div class="lbl">Mejorables</div><div class="huge" style="color:#ff7a2e">${n("medio")+n("bajo")}</div><div class="d">recomendaciones</div></div>
+        <div><div class="lbl">Correctos</div><div class="huge">${n("ok")}</div><div class="d">comprobaciones superadas</div></div>
+      </div></div>`;
+    // velocidad + bufferbloat
+    const inet = (r.ping||[]).find(p=>p.host===(r.inet_ref||"1.1.1.1")) || {};
+    const cap = Math.max(100, (window.__contracted||0), r.speed_down_mbps||0);
+    html += `<div class="grid g2" style="margin-bottom:18px">
+      <div class="card"><h2>Velocidad desde este PC</h2><div class="gauges">
+        ${gaugeSVG(r.speed_down_mbps||null, cap, "Bajada", " Mbps", {sub: r.speed_server?("servidor: "+r.speed_server):(r.speed_down_error?"no se pudo medir":"")})}
+        ${gaugeSVG(r.speed_up_mbps||null, cap, "Subida", " Mbps", {sub: r.speed_up_note?"no medida":""})}
+      </div>${r.speed_down_mbps?"":(r.speed_down_error?`<p class="muted" style="margin:6px 0 0;font-size:12px">Bajada no medida: ${esc(r.speed_down_error)}</p>`:`<p class="muted" style="margin:6px 0 0">Marca "Incluir test de velocidad" para medirla.</p>`)}</div>
+      <div class="card"><h2>Latencia bajo carga (bufferbloat)</h2>
+        ${hbars([{l:"En reposo", v:inet.avg||null}, {l:"Descargando", v:(r.loaded_ping&&r.loaded_ping.avg)||null, na:"sin medir"}, {l:"Subiendo", v:(r.loaded_ping_up&&r.loaded_ping_up.avg)||null, na:"sin medir"}], "ms", {bad: (inet.avg||20)+30})}
+        <p class="muted" style="margin:10px 0 0;font-size:12px">Si las barras rojas crecen mucho respecto a "En reposo", notarás lag en juegos y videollamadas cuando alguien descarga.</p></div></div>`;
+    // latencia + DNS
+    const pings = r.ping||[];
+    html += `<div class="grid g2" style="margin-bottom:18px">
+      <div class="card"><h2>Latencia media</h2>${hbars(pings.map(p=>({l:p.label, s:p.host, v:p.avg||null, na:p.loss>=100?"sin respuesta":"—"})), "ms", {bad:40})}
+        <div class="mini">${pings.map(p=>`<span>${esc(p.label.replace("Internet ",""))}: jitter ${p.avg?p.jitter.toFixed(1):"—"} ms · pérdida <b class="${p.loss?"redt":""}">${(p.loss||0).toFixed(0)}%</b></span>`).join("")}</div></div>
+      <div class="card"><h2>Tiempo de respuesta DNS</h2>${hbars((r.dns||[]).flatMap(d=>[{l:d.label, s:"consulta nueva", v:d.first_ms||null, na:d.failures>=8?"no responde":"—"}, {l:"", s:"en caché", v:d.cached_ms||null, dim:true}]), "ms", {bad:80})}
+        <div class="mini">${(r.dns||[]).map(d=>`<span>${esc(d.label)}: ${d.blocks_ads?'<b>bloquea anuncios</b>':'no bloquea'}</span>`).join("")}</div></div></div>`;
+    // Wi‑Fi
+    if(r.wifi && r.wifi.connected || (r.wifi_scan||[]).length){
+      const nets = r.wifi_scan||[], ch24 = {}; nets.filter(x=>x.channel && x.channel<=14).forEach(x=>ch24[x.channel]=(ch24[x.channel]||0)+1);
+      const ch5 = {}; nets.filter(x=>x.channel>14).forEach(x=>ch5[x.channel]=(ch5[x.channel]||0)+1);
+      const mine = r.wifi && r.wifi.channel;
+      const cols = (m, list)=>{ const mx=Math.max(1,...Object.values(m)); return `<div class="cols">${list.map(c=>`<div class="col ${c==mine?"mine":""}"><div class="col-b" style="height:${(m[c]||0)/mx*100}%"></div><div class="col-n">${m[c]||""}</div><div class="col-l">${c}</div></div>`).join("")}</div>`; };
+      html += `<div class="grid g2" style="margin-bottom:18px">
+        <div class="card"><h2>Wi‑Fi de este PC</h2>${r.wifi&&r.wifi.connected?`<div class="gauges">${gaugeSVG(r.wifi.signal,100,"Señal","%")}${gaugeSVG(r.wifi.rx_mbps, r.wifi.channel>14?1200:300, "Enlace", " Mbps")}</div>
+          <div class="mini"><span>${esc(r.wifi.ssid)}</span><span>${esc(r.wifi.band)} · canal ${r.wifi.channel}</span><span>${esc(r.wifi.radio)}</span></div>`:'<div class="empty">Este PC está conectado por cable.</div>'}</div>
+        <div class="card"><h2>Redes vecinas por canal</h2>${nets.length?`<div class="lbl" style="margin-bottom:6px">2,4 GHz</div>${cols(ch24,[1,2,3,4,5,6,7,8,9,10,11,12,13])}
+          ${Object.keys(ch5).length?`<div class="lbl" style="margin:14px 0 6px">5 GHz</div>${cols(ch5,Object.keys(ch5).map(Number).sort((a,b)=>a-b))}`:""}
+          <p class="muted" style="margin:10px 0 0;font-size:12px">${mine?"Tu canal está marcado en rojo. ":""}Cuantas menos redes en tu canal, menos interferencias.</p>`:'<div class="empty">No se pudieron escanear redes (el PC no tiene Wi‑Fi o Windows lo bloquea).</div>'}</div></div>`;
+    }
+    html += `<h2 style="margin-top:8px">Problemas y recomendaciones</h2><div class="grid" style="margin-bottom:18px">${f.map(x=>`<div class="finding ${x.sev}"><div class="row between"><span class="t">${esc(x.title)}</span><span class="row"><span class="muted" style="font-size:12px">${esc(x.area)}</span><span class="pill ${sevPill[x.sev]}">${sevName[x.sev]}</span></span></div>
+        ${x.detail?`<div class="muted" style="margin-top:4px">${esc(x.detail)}</div>`:""}${x.fix?`<div class="fix">${esc(x.fix)}</div>`:""}</div>`).join("")||'<div class="empty">Sin hallazgos</div>'}</div>
+      <details class="card"><summary class="lbl" style="cursor:pointer">Datos técnicos detallados</summary><div style="margin-top:14px">${diagTables(s)}</div></details>`;
+    $("#out").innerHTML = html;
+    requestAnimationFrame(()=>{ const ring=$("#scoreRing"); if(ring) ring.style.strokeDashoffset = 540.35*(1-sc/100); countUp($("#scoreTxt"), sc, v=>v); });
+    return;
+  }
+  // mientras se ejecuta: datos parciales
+  $("#out").innerHTML = diagTables(s);
+}
+
+function diagTables(s){
+  const r = s.results||{}, f = s.findings||[];
+  const sevName = {alto:"Importante",medio:"Mejorable",bajo:"Menor",info:"Info",ok:"Correcto"}, sevPill={alto:"p-red",medio:"p-amber",bajo:"p-blue",info:"p-grey",ok:"p-green"};
+  const n = k=>f.filter(x=>x.sev===k).length;
+  let html = "";
+  if(false){
+    html += `<div class="grid g4" style="margin-bottom:14px">
+      <div class="card stat"><div class="k">Importantes</div><div class="v" style="color:#ff3b30">${n("alto")}</div></div>
+      <div class="card stat"><div class="k">Mejorables</div><div class="v" style="color:#ff7a2e">${n("medio")+n("bajo")}</div></div>
+      <div class="card stat"><div class="k">Correctos</div><div class="v" style="color:#f2f2f2">${n("ok")}</div></div>
+      <div class="card stat"><div class="k">Velocidad</div><div class="v">${r.speed_down_mbps?Math.round(r.speed_down_mbps)+" / "+(r.speed_up_mbps?Math.round(r.speed_up_mbps):"—"):"—"}</div><div class="d">Mbps bajada / subida desde este PC${r.speed_server?" · "+esc(r.speed_server):""}</div></div></div>
+      <h2>Problemas y recomendaciones</h2><div class="grid" style="margin-bottom:18px">${f.map(x=>`<div class="finding ${x.sev}"><div class="row between"><span class="t">${esc(x.title)}</span><span class="row"><span class="muted" style="font-size:12px">${esc(x.area)}</span><span class="pill ${sevPill[x.sev]}">${sevName[x.sev]}</span></span></div>
+        ${x.detail?`<div class="muted" style="margin-top:4px">${esc(x.detail)}</div>`:""}${x.fix?`<div class="fix">${esc(x.fix)}</div>`:""}</div>`).join("")||'<div class="empty">Sin hallazgos</div>'}</div>`;
+  }
+  const pings = r.ping||[];
+  if(pings.length) html += `<div class="grid g2"><div class="card"><h2>Latencia</h2><table><tr><th>Destino</th><th>Media</th><th>Mín / Máx</th><th>Jitter</th><th>Pérdida</th></tr>
+    ${pings.map(p=>`<tr><td>${esc(p.label)} <span class="mono muted">${esc(p.host)}</span></td><td>${p.avg?p.avg.toFixed(1)+" ms":"—"}</td><td>${p.avg?p.min.toFixed(0)+" / "+p.max.toFixed(0):"—"}</td><td>${p.avg?p.jitter.toFixed(1)+" ms":"—"}</td><td>${p.loss?`<span class="pill p-red">${p.loss.toFixed(0)} %</span>`:"0 %"}</td></tr>`).join("")}
+    ${r.loaded_ping?`<tr><td>Internet con descarga en curso</td><td>${r.loaded_ping.avg.toFixed(1)} ms</td><td>${r.loaded_ping.min.toFixed(0)} / ${r.loaded_ping.max.toFixed(0)}</td><td></td><td>${r.loaded_ping.loss.toFixed(0)} %</td></tr>`:""}
+    ${r.loaded_ping_up?`<tr><td>Internet con subida en curso</td><td>${r.loaded_ping_up.avg.toFixed(1)} ms</td><td>${r.loaded_ping_up.min.toFixed(0)} / ${r.loaded_ping_up.max.toFixed(0)}</td><td></td><td>${r.loaded_ping_up.loss.toFixed(0)} %</td></tr>`:""}</table>
+    ${r.mtu?`<p class="muted" style="margin-bottom:0">MTU hacia Internet: ${r.mtu}</p>`:""}</div>
+    <div class="card"><h2>Servidores DNS</h2>${(r.dns||[]).length?`<table><tr><th>Servidor</th><th>Consulta nueva</th><th>En caché</th><th>Fallos</th><th>Bloquea anuncios</th></tr>
+    ${r.dns.map(d=>`<tr><td>${esc(d.label)} <span class="mono muted">${esc(d.ip)}</span></td><td>${d.first_ms?d.first_ms.toFixed(1)+" ms":"—"}</td><td>${d.cached_ms?d.cached_ms.toFixed(1)+" ms":"—"}</td><td>${d.failures}</td><td>${d.blocks_ads?'<span class="pill p-green">Sí</span>':'<span class="pill p-grey">No</span>'}</td></tr>`).join("")}</table>`:'<div class="empty">…</div>'}
+    ${(r.system_dns||[]).length?`<p class="muted" style="margin-bottom:0">DNS que usa este PC: ${r.system_dns.map(d=>`<span class="mono">${esc(d.server)}</span>${d.blocks_ads?" ✔":""}`).join(", ")}</p>`:""}</div></div>`;
+  if(r.wifi && r.wifi.connected) html += `<div class="card" style="margin-top:14px"><h2>Wi‑Fi de este PC</h2><div class="row" style="gap:24px">
+    <div><div class="muted">Red</div><b>${esc(r.wifi.ssid)}</b></div><div><div class="muted">Señal</div><b>${r.wifi.signal} %</b></div><div><div class="muted">Banda / canal</div><b>${esc(r.wifi.band)} · ${r.wifi.channel}</b></div>
+    <div><div class="muted">Estándar</div><b>${esc(r.wifi.radio)}</b></div><div><div class="muted">Enlace</div><b>${r.wifi.rx_mbps} / ${r.wifi.tx_mbps} Mbps</b></div></div></div>`;
+  if((r.adapters||[]).length) html += `<div class="card" style="margin-top:14px"><h2>Adaptadores de red</h2><table><tr><th>Nombre</th><th>IPv4</th><th>Puerta de enlace</th><th>DNS</th><th>Velocidad</th></tr>
+    ${r.adapters.map(a=>`<tr><td>${esc(a.alias)}<div class="muted" style="font-size:11.5px">${esc(a.desc)}</div></td><td class="mono">${esc(a.ipv4)}</td><td class="mono">${esc(a.gateway)}</td><td class="mono">${esc((a.dns||[]).join(", "))}</td><td>${esc(a.link_speed)}</td></tr>`).join("")}</table></div>`;
+  return html;
+}
+
+// ---------- Router avanzado ----------
+views.router = async ()=>{
+  if(isGeneric()){ mount(`<h1>Router avanzado</h1><div class="card empty">Esta pestaña necesita el router <b>Sagemcom F@st 5657</b> y su API interna.<br><span class="muted">Con tu router (${esc(routerKindReason||"no reconocido")}) no se pueden leer ni escribir parámetros, ni reiniciarlo desde Draco. Para añadir soporte de otra marca haría falta un controlador específico.</span></div>`); return; }
+  mount(`<h1>Router avanzado</h1><p class="sub">Sagemcom F@st 5657 · lectura y escritura directa de parámetros.</p>
+  <div class="grid g2">
+    <div class="card"><h2>Red local (DHCP)</h2><div id="dhcp">Cargando…</div></div>
+    <div class="card"><h2>Acciones</h2><div class="row"><button class="btn" id="spt">Test de velocidad del router</button><button class="btn danger" onclick="routerReboot()">Reiniciar router</button></div>
+      <div id="sptres" class="muted" style="margin-top:10px"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Explorador de parámetros</h2>
+    <div class="row"><input id="xp" value="Device/DeviceInfo" style="flex:1;min-width:260px" class="mono"><button class="btn pri" id="xr">Leer</button></div>
+    <div class="row" style="margin-top:8px"><span class="muted">Atajos:</span>${["Device/DeviceInfo","Device/Hosts/Hosts","Device/WiFi/Radios","Device/WiFi/SSIDs","Device/DHCPv4/Server/Pools","Device/NAT/PortMappings","Device/IP/Interfaces","Device/Ethernet/Interfaces","Device/DNS","Device/IP/Diagnostics/SpeedTest"].map(x=>`<button class="btn sm" data-x="${x}">${x.replace("Device/","")}</button>`).join("")}</div>
+    <pre id="xo" class="hide"></pre>
+    <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">Escribir un valor (con cuidado)</summary>
+      <div class="row" style="margin-top:8px"><input id="sx" placeholder="Device/…/Parametro" class="mono" style="flex:1;min-width:260px"><input id="sv2" placeholder="valor" style="width:200px"><button class="btn danger" id="sw">Escribir</button></div></details>
+  </div>`);
+  const read = async x=>{ $("#xo").classList.remove("hide"); $("#xo").textContent="Leyendo…"; try{ const [r]=await rget([x]); $("#xo").textContent = r.error?("Error: "+r.error):JSON.stringify(r.value,null,2); }catch(e){ $("#xo").textContent="Error: "+e.message; } };
+  $("#xr").onclick=()=>read($("#xp").value.trim());
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{ $("#xp").value=b.dataset.x; read(b.dataset.x); });
+  $("#sw").onclick=async()=>{ const x=$("#sx").value.trim(), v=$("#sv2").value; if(!x) return; if(!confirm(`¿Escribir "${v}" en ${x}?`)) return; try{ await rset(x,v); toast("Valor escrito"); }catch(e){ toast(e.message,true);} };
+  $("#spt").onclick=async()=>{ try{ await api("/api/router/speedtest",{}); $("#sptres").textContent="Test en marcha en el router… (unos 30 s)"; setTimeout(async()=>{ const [r]=await rget(["Device/IP/Diagnostics/SpeedTest"]); const h=g(unwrap(r.value),"history"); if(!h){ $("#sptres").textContent="Sin resultados aún; vuelve a leer SpeedTest en el explorador."; return;} const L=s=>String(s||"").split(","); const d=L(g(h,"download")), u=L(g(h,"upload")), l=L(g(h,"latency")); $("#sptres").innerHTML=`Último test del router: <b>${esc(d[d.length-1])}</b> bajada · <b>${esc(u[u.length-1])}</b> subida · ${esc(l[l.length-1])} ms`; }, 35000); }catch(e){ toast(e.message,true);} };
+  try{
+    const [pools] = await rget(["Device/DHCPv4/Server/Pools"]); if(pools.error) throw new Error(pools.error);
+    const p = arr(pools.value)[0] || unwrap(pools.value); const uid = g(p,"uid")??1;
+    const cfg = await api("/api/config"); const phIP = (cfg.pihole_url||"").replace(/^https?:\/\//,"").replace(/[:/].*$/,"");
+    const dns = String(g(p,"DNSServers")||"");
+    $("#dhcp").innerHTML = `<table>
+      <tr><td class="muted">Servidor DHCP</td><td>${truthy(g(p,"enable"))?"Activado":"Desactivado"}</td></tr>
+      <tr><td class="muted">Rango</td><td class="mono">${esc(g(p,"minAddress"))} – ${esc(g(p,"maxAddress"))}</td></tr>
+      <tr><td class="muted">Máscara</td><td class="mono">${esc(g(p,"subnetMask"))}</td></tr>
+      <tr><td class="muted">DNS que reparte</td><td class="mono">${esc(dns||"(el propio router)")} ${dns.includes(phIP)?'<span class="pill p-green">Pi‑hole ✔</span>':'<span class="pill p-red">No es el Pi‑hole</span>'}</td></tr>
+      <tr><td class="muted">Duración préstamo</td><td>${esc(g(p,"leaseTime"))} s</td></tr></table>
+      <div class="row" style="margin-top:10px"><button class="btn pri" id="setdns">Repartir solo el Pi‑hole (${esc(phIP)}) como DNS</button></div>
+      <p class="muted" style="margin-bottom:0;font-size:12px">Si el operador lo tiene bloqueado verás un error; en ese caso usa el DHCP del Pi‑hole (ver guía).</p>`;
+    $("#setdns").onclick=async()=>{ if(!confirm(`El router repartirá ${phIP} como único DNS. Los dispositivos lo tomarán al renovar su IP (o al reconectarse). ¿Seguir?`)) return;
+      try{ await rset(`Device/DHCPv4/Server/Pools/Pool[@uid='${uid}']/DNSServers`, phIP); toast("Hecho. Reconecta los dispositivos para que lo apliquen."); views.router(); }catch(e){ toast(e.message,true);} };
+  }catch(e){ $("#dhcp").innerHTML = errBox(e); }
+};
+
+// ---------- Ajustes ----------
+views.ajustes = async ()=>{
+  mount(`<h1>Ajustes</h1><p class="sub">Las contraseñas se guardan cifradas con tu usuario de Windows.</p>
+  <div class="grid g2">
+   <div class="card"><h2>Router (Sagemcom F@st 5657)</h2><div class="grid">
+     <label class="f">IP del router<input id="rh"></label>
+     <label class="f">Usuario<input id="ru" placeholder="admin"></label>
+     <label class="f">Contraseña <span id="rph"></span><input id="rp" type="password" placeholder="(sin cambios)"></label>
+     <div class="row"><button class="btn" id="rtest">Probar conexión</button><span class="muted" id="rres"></span></div></div></div>
+   <div class="card"><h2>Pi‑hole</h2><div class="grid">
+     <label class="f">Dirección<input id="pu" placeholder="http://192.168.1.10"></label>
+     <label class="f">Contraseña (o contraseña de aplicación) <span id="pph"></span><input id="pp" type="password" placeholder="(sin cambios)"></label>
+     <label class="f">Velocidad contratada (Mbps, opcional)<input id="cm" type="number" min="0"></label>
+     <label class="f">Dirección de Tor — IP de Tailscale de la Pi, opcional<input id="th" placeholder="100.x.x.x"></label>
+     <div class="row"><label class="f" style="flex:1">Puerto SOCKS<input id="tsp" type="number" placeholder="9050"></label>
+       <label class="f" style="flex:1">Puerto control (opcional)<input id="tcp" type="number" placeholder="9051"></label></div>
+     <label class="f">Contraseña del control de Tor <span id="tph"></span><input id="tpp" type="password" placeholder="(sin cambios)"></label>
+     <div class="row"><button class="btn" id="ttest">Probar conexión Tor</button><span class="muted" id="tres"></span></div>
+     <div class="row"><button class="btn" id="ptest">Probar conexión</button><span class="muted" id="pres"></span></div></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><label class="row" style="gap:12px;cursor:pointer"><div class="toggle" id="persist"></div>
+    <div><b>Recordar en este equipo</b><div class="muted" id="persistTxt" style="font-size:12px"></div></div></label></div>
+  <div class="row between" style="margin-top:14px"><div class="row"><button class="btn pri" id="save">Guardar</button><span class="muted" id="cpath"></span></div>
+    <button class="btn danger" id="clear">Borrar datos guardados</button></div>`);
+  const c = await api("/api/config");
+  $("#rh").value=c.router_host; $("#ru").value=c.router_user; $("#pu").value=c.pihole_url; $("#cm").value=c.contracted_mbps||"";
+  $("#th").value=c.tor_host||""; $("#tsp").value=c.tor_socks_port||""; $("#tcp").value=c.tor_ctrl_port||"";
+  $("#tph").textContent=c.has_tor_pass?"· guardada ✔":"· sin configurar";
+  $("#rph").textContent = c.has_router_pass?"· guardada ✔":"· sin configurar"; $("#pph").textContent = c.has_pihole_pass?"· guardada ✔":"· sin configurar";
+  let persist = !!c.persist;
+  const paintPersist = ()=>{ $("#persist").classList.toggle("on",persist);
+    $("#persistTxt").textContent = persist ? "Las direcciones y contraseñas se guardan cifradas en este PC para no escribirlas cada vez." : "Por defecto no se guarda nada en disco: al cerrar la app se olvida todo. Ideal para compartir el .exe.";
+    $("#cpath").textContent = persist ? "Se guarda en: "+c.config_path : "No se guarda ningún archivo."; };
+  paintPersist();
+  $("#persist").onclick = ()=>{ persist=!persist; paintPersist(); };
+  const save = async ()=>{ await api("/api/config",{router_host:$("#rh").value, router_user:$("#ru").value, router_pass:$("#rp").value, pihole_url:$("#pu").value, pihole_pass:$("#pp").value, contracted_mbps:Number($("#cm").value)||0, tor_host:$("#th").value, tor_socks_port:Number($("#tsp").value)||0, tor_ctrl_port:Number($("#tcp").value)||0, tor_ctrl_pass:$("#tpp").value, persist}); $("#rp").value=""; $("#pp").value=""; $("#tpp").value=""; };
+  $("#save").onclick=async()=>{ try{ await save(); toast("Guardado"); await loadKind(); views.ajustes(); }catch(e){ toast(e.message,true);} };
+  $("#clear").onclick=async()=>{ if(!confirm("¿Borrar todos los datos guardados (direcciones y contraseñas del router y del Pi‑hole)? La app quedará como recién instalada.")) return;
+    try{ await api("/api/config/clear",{}); toast("Datos borrados"); views.ajustes(); }catch(e){ toast(e.message,true);} };
+  $("#rtest").onclick=async()=>{ $("#rres").textContent="Probando…"; try{ await save(); const r=await api("/api/router/login",{}); $("#rres").textContent="✔ Conectado (cifrado "+r.method.toUpperCase()+")"; }catch(e){ $("#rres").textContent="✖ "+e.message; } };
+  $("#ptest").onclick=async()=>{ $("#pres").textContent="Probando…"; try{ await save(); const r=await api("/api/pihole/info"); await ph("/stats/summary"); $("#pres").textContent="✔ Conectado a Pi‑hole v"+r.version; }catch(e){ $("#pres").textContent="✖ "+e.message; } };
+  $("#ttest").onclick=async()=>{ $("#tres").textContent="Probando… (unos segundos)"; try{ await save();
+    const r=await api("/api/tor/check"); let msg = r.is_tor?("✔ Sale por Tor · "+r.exit_ip+(r.country?" ("+r.country+")":"")):"⚠ Conecta pero la salida NO es Tor";
+    try{ const c=await api("/api/tor/control"); msg+=" · control OK ("+c.circuits+" circuitos)"; }catch(_){ msg+=" · sin puerto de control"; }
+    $("#tres").textContent=msg; }catch(e){ $("#tres").textContent="✖ "+e.message; } };
+};
+
+// ---------- Inicio ----------
+api("/api/config").then(c=>{ if(!c.has_router_pass && !c.has_pihole_pass){ show("ajustes"); toast("Primero configura el router y el Pi‑hole"); } else show("resumen"); }).catch(()=>show("resumen"));
+// Detecta el router en segundo plano y, cuando se sabe, refresca la vista actual si depende de ello.
+loadKind().then(()=>{ if(["resumen","dispositivos","wifi","router"].includes(current)) show(current); });
+</script>
+<button id="draco-theme-btn" onclick="(function(){var el=document.documentElement;var l=el.getAttribute('data-theme')!=='light';if(l)el.setAttribute('data-theme','light');else el.removeAttribute('data-theme');try{localStorage.setItem('draco-theme',l?'light':'dark')}catch(e){}})()">◐ Tema</button>
+</body>
+</html>

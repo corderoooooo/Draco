@@ -1,0 +1,18 @@
+# Ejecutable (se publica en Releases, no en el repo)
+Draco.exe
+*.exe
+
+# Artefactos de compilación
+*.out
+*.log
+
+# Config local de Draco (nunca debe subirse)
+config.json
+homelab.json
+schedule.json
+audit-*.json
+feed.json
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#8203;</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=draco6">
+<style>
+:root{ --bg:#050505; --panel:#0f0f0f; --panel2:#181818; --line:#262626; --text:#f2f2f2; --muted:#9a9a9a; --accent:#e10600; --red:#ff2a1f; --green:#39d98a; --amber:#ffb24d; --r:10px; }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+a{color:#7fb6ff;text-decoration:none}a:hover{text-decoration:underline}
+.app{display:grid;grid-template-columns:210px 1fr;height:100%}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:18px 10px;display:flex;flex-direction:column;gap:2px}
+.brand{padding:4px 0 10px;text-align:center}.brand img{width:120px}
+.modlink{display:block;color:var(--muted);text-decoration:none;font-size:12px;padding:4px 12px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.modlink:hover{color:var(--text)}
+.mtitle{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:2px 12px 8px}
+nav button{background:none;border:0;color:var(--muted);text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button:hover{background:var(--panel2);color:var(--text)}
+nav button.on{background:#1c0a0a;color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+.spacer{flex:1}.small{font-size:11px;color:var(--muted);padding:6px 12px}
+main{overflow:auto;padding:24px 28px}
+h1{margin:0 0 2px;font-size:22px}.sub{color:var(--muted);margin:0 0 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.btn:hover{border-color:#5a1414}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;margin-bottom:10px}
+.item .t{font-size:15px;font-weight:600;margin:0 0 4px}
+.item .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.item .d{color:#cfcfcf;font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;margin-left:6px}
+.sev-CRITICAL,.sev-critica{background:#2a0f0f;color:#ff6a60}.sev-HIGH,.sev-alta{background:#2a1a0f;color:#ff9d57}.sev-MEDIUM,.sev-media{background:#2a210f;color:var(--amber)}.sev-LOW,.sev-baja{background:#0f2430;color:#5ec8ff}
+.cve-id{font-family:Consolas,monospace;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.tip{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:11px 14px;margin-bottom:9px}
+.src{color:var(--accent);font-weight:600}
+</style>
+<style>:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef2;--line:#d7dbe2;--text:#15181d;--muted:#5b616b} :root[data-theme="light"] nav button.on{background:#f3dede;color:#15181d} :root[data-theme="light"] .warn{background:#fff6e5;border-color:#e6c48a;color:#5a4a1a} :root[data-theme="light"] .cve{background:#fff0f0;border-color:#e6b9b9} :root[data-theme="light"] .tip{background:#fff}
+#draco-theme-btn{position:fixed;bottom:12px;right:14px;z-index:9999;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font:12px "Segoe UI",system-ui;opacity:.75}
+#draco-theme-btn:hover{opacity:1}</style>
+<script>try{if(localStorage.getItem('draco-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+<nav>
+  <div class="brand"><img src="/logo.png?v=draco6" alt=""></div>
+  <a href="/" class="modlink">‹ Módulos</a>
+  <div class="mtitle">Draco Feed</div>
+  <button data-v="news" class="on">Noticias</button>
+  <button data-v="cves">CVE recientes</button>
+  <button data-v="kev">Explotadas (CISA)</button>
+  <button data-v="tips">Consejos</button>
+  <div class="spacer"></div>
+  <div class="small">Novedades de ciberseguridad</div>
+</nav>
+<main id="main"></main>
+</div>
+<script>
+const TOKEN="__TOKEN__";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(p){ const r=await fetch(p,{headers:{"X-Token":TOKEN}}); let j; try{j=await r.json();}catch{throw new Error("Respuesta no válida");} if(!r.ok||(j&&j.error))throw new Error((j&&j.error)||("HTTP "+r.status)); return j; }
+const views={}; let current="news";
+function show(v){ current=v; document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); views[v](); }
+document.querySelectorAll("nav button[data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
+function head(title,sub){ return `<div class="row" style="justify-content:space-between"><div><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div><button class="btn" id="rl">Actualizar</button></div><div id="list"><div class="empty">Cargando… (requiere conexión a Internet)</div></div>`; }
+function wire(fn){ const r=$("#rl"); if(r) r.onclick=fn; }
+
+views.news=async()=>{
+  $("#main").innerHTML=head("Noticias de ciberseguridad","Últimas publicaciones de medios de referencia.");
+  const load=async()=>{ try{ const it=(await api("/api/feed/news")).items||[];
+    $("#list").innerHTML = it.length? it.map(n=>`<div class="item"><div class="t"><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></div>
+      <div class="meta"><span class="src">${esc(n.source)}</span> · ${esc(n.date)}</div><div class="d">${esc(n.summary)}</div></div>`).join("") : '<div class="empty">Sin noticias.</div>';
+  }catch(e){ $("#list").innerHTML=`<div class="empty">${esc(e.message)}</div>`; } };
+  wire(load); load();
+};
+const cveCard = c => `<div class="item"><div class="t"><a class="cve-id" href="https://nvd.nist.gov/vuln/detail/${esc(c.id)}" target="_blank" rel="noopener">${esc(c.id)}</a>${c.severity?`<span class="pill sev-${esc(c.severity)}">${esc(c.severity)}${c.score?(" "+c.score):""}</span>`:""}</div><div class="meta">Publicado: ${esc(c.published)}</div><div class="d">${esc(c.summary)}</div></div>`;
+views.cves=async()=>{
+  $("#main").innerHTML=head("CVE recientes","Vulnerabilidades publicadas en los últimos días (NVD).");
+  // buscador por ID
+  const srow=document.createElement("div"); srow.className="row";
+  srow.innerHTML=`<input id="q" placeholder="Buscar un CVE por ID (ej. CVE-2024-3094)" style="flex:1;min-width:240px;padding:8px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit"><button class="btn" id="qb">Buscar</button>`;
+  $("#list").before(srow);
+  const result=document.createElement("div"); result.id="qres"; $("#list").before(result);
+  const doSearch=async()=>{ const id=$("#q").value.trim(); if(!id)return; result.innerHTML='<div class="empty">Buscando…</div>';
+    try{ const c=(await api("/api/feed/cve?id="+encodeURIComponent(id))).item; result.innerHTML=`<div style="margin:4px 0 14px">${cveCard(c)}</div>`; }
+    catch(e){ result.innerHTML=`<div class="empty">${esc(e.message)}</div>`; } };
+  $("#qb").onclick=doSearch; $("#q").addEventListener("keydown",e=>{ if(e.key==="Enter") doSearch(); });
+  const load=async()=>{ try{ const it=(await api("/api/feed/cves")).items||[];
+    $("#list").innerHTML = it.length? it.map(cveCard).join("") : '<div class="empty">Sin datos.</div>';
+  }catch(e){ $("#list").innerHTML=`<div class="empty">${esc(e.message)}</div>`; } };
+  wire(load); load();
+};
+const kevCard = k => `<div class="item"><div class="t"><a class="cve-id" href="https://nvd.nist.gov/vuln/detail/${esc(k.cve)}" target="_blank" rel="noopener">${esc(k.cve)}</a> — ${esc(k.name)}</div><div class="meta">${esc(k.vendor)} ${esc(k.product)} · añadida ${esc(k.added)}${k.due?` · corregir antes de ${esc(k.due)}`:""}</div><div class="d">${esc(k.action)}</div></div>`;
+views.kev=async()=>{
+  $("#main").innerHTML=head("Vulnerabilidades explotadas (CISA KEV)","Fallos que se están aprovechando activamente en ataques reales. Prioriza parchear estos.");
+  const frow=document.createElement("div"); frow.className="row";
+  frow.innerHTML=`<input id="kq" placeholder="Filtrar por fabricante, producto o CVE (ej. Microsoft, Fortinet…)" style="flex:1;min-width:240px;padding:8px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit"><span class="meta" id="kcount"></span>`;
+  $("#list").before(frow);
+  let all=[];
+  const draw=()=>{ const q=($("#kq").value||"").toLowerCase(); const f=all.filter(k=>!q||[k.cve,k.name,k.vendor,k.product].join(" ").toLowerCase().includes(q));
+    $("#kcount").textContent=`${f.length} de ${all.length}`;
+    $("#list").innerHTML = f.length? f.map(kevCard).join("") : '<div class="empty">Sin coincidencias.</div>'; };
+  const load=async()=>{ try{ all=(await api("/api/feed/kev")).items||[]; draw(); }catch(e){ $("#list").innerHTML=`<div class="empty">${esc(e.message)}</div>`; } };
+  $("#kq").oninput=draw; wire(load); load();
+};
+views.tips=async()=>{
+  $("#main").innerHTML=head("Consejos de seguridad","Buenas prácticas para proteger tus equipos y cuentas.");
+  try{ const it=(await api("/api/feed/tips")).items||[];
+    $("#list").innerHTML = it.map(t=>`<div class="tip">✅ ${esc(t)}</div>`).join("");
+  }catch(e){ $("#list").innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
+  const r=$("#rl"); if(r) r.style.display="none";
+};
+
+const _ping=()=>fetch("/api/ping",{headers:{"X-Token":TOKEN}}).catch(()=>{});
+setInterval(_ping,10000); _ping();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) _ping(); });
+window.addEventListener("focus",_ping);
+window.addEventListener("pagehide",(e)=>{ if(e.persisted) return; try{ navigator.sendBeacon("/api/bye?t="+TOKEN); }catch(x){} });
+show("news");
+</script>
+<button id="draco-theme-btn" onclick="(function(){var el=document.documentElement;var l=el.getAttribute('data-theme')!=='light';if(l)el.setAttribute('data-theme','light');else el.removeAttribute('data-theme');try{localStorage.setItem('draco-theme',l?'light':'dark')}catch(e){}})()">◐ Tema</button>
+</body>
+</html>

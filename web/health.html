@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&#8203;</title>
+<link rel="icon" type="image/png" href="/favicon.png?v=draco6">
+<style>
+:root{ --bg:#050505; --panel:#0f0f0f; --panel2:#181818; --line:#262626; --text:#f2f2f2; --muted:#9a9a9a; --accent:#e10600; --red:#ff2a1f; --green:#39d98a; --amber:#ffb24d; --r:10px; }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:210px 1fr;height:100%}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:18px 10px;display:flex;flex-direction:column;gap:2px}
+.brand{padding:4px 0 10px;text-align:center}
+.brand img{width:120px}
+.modlink{display:block;color:var(--muted);text-decoration:none;font-size:12px;padding:4px 12px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.modlink:hover{color:var(--text)}
+.mtitle{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:2px 12px 8px}
+nav button{background:none;border:0;color:var(--muted);text-align:left;padding:9px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button:hover{background:var(--panel2);color:var(--text)}
+nav button.on{background:#1c0a0a;color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+.spacer{flex:1}
+.small{font-size:11px;color:var(--muted);padding:6px 12px}
+main{overflow:auto;padding:26px 30px}
+h1{margin:0 0 4px;font-size:24px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h2{margin:0 0 12px;font-size:16px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.stat .v{font-size:26px;font-weight:700;margin:4px 0 2px}
+.stat .d{font-size:12px;color:var(--muted)}
+.bar{height:8px;background:#222;border-radius:5px;overflow:hidden;margin-top:8px}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ff5a4d)}
+.bar.ok > i{background:linear-gradient(90deg,#1f8f5a,var(--green))}
+.bar.warn > i{background:linear-gradient(90deg,#b5791f,var(--amber))}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.mono{font-family:Consolas,monospace}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.btn:hover{border-color:#5a1414}
+.btn.pri{background:var(--accent);border-color:var(--accent)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.danger{color:#ff8179;border-color:#5a1414}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.p-green{background:#0f2a1c;color:var(--green)}.p-red{background:#2a0f0f;color:#ff6a60}.p-grey{background:#1a1a1a;color:#aaa}.p-amber{background:#2a210f;color:var(--amber)}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.ringwrap{display:flex;align-items:center;gap:22px}
+.score{font-size:46px;font-weight:800}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.toggle{width:40px;height:22px;border-radius:12px;background:#333;position:relative;cursor:pointer;transition:.15s;flex:none}
+.toggle.on{background:var(--accent)}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.toggle.on::after{left:20px}
+.toast{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:50}
+.toast > div{background:#1a1a1a;border:1px solid var(--line);border-left:3px solid var(--green);padding:10px 14px;border-radius:8px;max-width:360px}
+.toast > div.err{border-left-color:var(--red)}
+.ck{width:16px;height:16px;accent-color:var(--accent)}
+.prog{height:6px;background:#222;border-radius:4px;overflow:hidden;margin-top:10px}
+.prog > i{display:block;height:100%;width:30%;background:var(--accent);animation:sl 1.2s infinite}
+@keyframes sl{0%{margin-left:-30%}100%{margin-left:100%}}
+</style>
+<style>:root[data-theme="light"]{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef2;--line:#d7dbe2;--text:#15181d;--muted:#5b616b} :root[data-theme="light"] nav button.on{background:#f3dede;color:#15181d} :root[data-theme="light"] .warn{background:#fff6e5;border-color:#e6c48a;color:#5a4a1a} :root[data-theme="light"] .cve{background:#fff0f0;border-color:#e6b9b9} :root[data-theme="light"] .tip{background:#fff}
+#draco-theme-btn{position:fixed;bottom:12px;right:14px;z-index:9999;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font:12px "Segoe UI",system-ui;opacity:.75}
+#draco-theme-btn:hover{opacity:1}</style>
+<script>try{if(localStorage.getItem('draco-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+<nav>
+  <div class="brand"><img src="/logo.png?v=draco6" alt=""></div>
+  <a href="/" class="modlink">‹ Módulos</a>
+  <div class="mtitle">Draco Health</div>
+  <button data-v="resumen" class="on">Resumen</button>
+  <button data-v="rendimiento">Rendimiento</button>
+  <button data-v="hardware">Hardware</button>
+  <button data-v="limpieza">Limpieza</button>
+  <button data-v="inicio">Inicio</button>
+  <button data-v="procesos">Procesos</button>
+  <button data-v="antivirus">Antivirus</button>
+  <button data-v="seguridad">Seguridad</button>
+  <button data-v="programadas">Programadas</button>
+  <div class="spacer"></div>
+  <div class="small">Rendimiento y seguridad del PC</div>
+</nav>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path, body){
+  const r = await fetch(path,{method:body===undefined?"GET":"POST",headers:{"X-Token":TOKEN,"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+  let j; try{ j=await r.json(); }catch{ throw new Error("Respuesta no válida"); }
+  if(!r.ok || (j&&j.error)) throw new Error((j&&j.error)||("HTTP "+r.status));
+  return j;
+}
+function toast(m,err=false){ const d=document.createElement("div"); if(err)d.className="err"; d.textContent=m; $("#toast").appendChild(d); setTimeout(()=>d.remove(),err?7000:3500); }
+const fmtB = n => { n=Number(n)||0; const u=["B","KB","MB","GB","TB"]; let i=0; while(n>=1024&&i<u.length-1){n/=1024;i++;} return n.toFixed(i?1:0)+" "+u[i]; };
+const fmt = n => (n==null||isNaN(n))?"–":Number(n).toLocaleString("es-ES");
+const barCls = p => p>=90?"":p>=75?"warn":"ok";
+
+// ---------- Navegación ----------
+const views = {}; let current="resumen", poll=null;
+function show(v){ current=v; document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); if(poll){clearInterval(poll);poll=null;} $("#main").innerHTML=""; views[v](); }
+document.querySelectorAll("nav button[data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
+function mount(h){ $("#main").innerHTML=h; }
+
+// ---------- Exportar informe de estado ----------
+function download(name, html){ const blob=new Blob([html],{type:"text/html;charset=utf-8"}); const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
+async function exportHealth(){
+  const [o,hwR] = await Promise.all([api("/api/health/overview"), api("/api/health/hardware")]);
+  const hw=hwR.hw||{}; const now=new Date().toLocaleString("es-ES");
+  const disks=(o.disks||[]).map(d=>`<tr><td>${esc(d.drive)}</td><td>${d.free_gb} GB libres de ${d.total_gb} GB</td><td>${d.used_pct}% usado</td></tr>`).join("");
+  const def=o.defender||{};
+  const sys=hw.sys||{}, os=hw.os||{};
+  const cpu=(hw.cpu||[]).map(c=>`${esc(c.name)} (${c.cores}N/${c.threads}H)`).join(", ");
+  const gpu=(hw.gpu||[]).map(g=>esc(g.name)).join(", ");
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe Draco Health</title>
+  <style>body{font:14px/1.5 "Segoe UI",sans-serif;color:#111;max-width:860px;margin:30px auto;padding:0 20px}h1{margin:0}h2{margin:22px 0 6px;border-bottom:1px solid #ddd;padding-bottom:4px;font-size:17px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left}.meta{color:#666;margin:4px 0 18px}.score{font-size:34px;font-weight:800}@media print{body{margin:0}}</style></head>
+  <body><h1>Informe de estado del PC — Draco Health</h1><div class="meta">Generado el ${esc(now)}</div>
+  <p><span class="score">${o.score}</span> / 100 · ${o.startup_count} programas al inicio · ${fmtB(o.temp_bytes)} en temporales</p>
+  <h2>Equipo</h2><table><tr><td>Sistema</td><td>${esc(sys.man||"")} ${esc(sys.model||"")} · ${esc(os.name||"")} ${esc(os.arch||"")}</td></tr><tr><td>CPU</td><td>${cpu||"—"}</td></tr><tr><td>GPU</td><td>${gpu||"—"}</td></tr><tr><td>RAM</td><td>${(o.mem||{}).used_gb||0} de ${(o.mem||{}).total_gb||0} GB en uso</td></tr></table>
+  <h2>Discos</h2><table><tr><th>Unidad</th><th>Espacio</th><th>Uso</th></tr>${disks||"<tr><td colspan=3>—</td></tr>"}</table>
+  <h2>Seguridad</h2><table><tr><td>Defender (tiempo real)</td><td>${def.available?(def.realtime?"Activado":"DESACTIVADO"):"no disponible"}</td></tr><tr><td>Definiciones</td><td>${def.sig_age_days<0?"?":def.sig_age_days+" día(s)"}</td></tr><tr><td>Firewall</td><td>${o.firewall_ok?"Activado":"Revisar"}</td></tr></table>
+  <p style="margin-top:30px;color:#888;font-size:12px">Para guardarlo como PDF: abre este archivo y usa Imprimir → Guardar como PDF.</p><button id="draco-theme-btn" onclick="(function(){var el=document.documentElement;var l=el.getAttribute('data-theme')!=='light';if(l)el.setAttribute('data-theme','light');else el.removeAttribute('data-theme');try{localStorage.setItem('draco-theme',l?'light':'dark')}catch(e){}})()">◐ Tema</button>
+</body></html>`;
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  download(`draco-health-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.html`, html);
+  toast("Informe descargado");
+}
+
+// ---------- Resumen ----------
+views.resumen = async ()=>{
+  mount(`<h1>Estado del PC</h1><p class="sub">Un vistazo a rendimiento y seguridad. Todo se analiza en tu propio equipo.</p>
+    <div class="card" style="margin-bottom:14px"><div class="ringwrap"><div class="score" id="score">–</div>
+      <div><div style="font-size:15px;font-weight:600" id="scorelbl">Analizando…</div><div class="note" id="scoredesc"></div></div>
+      <div class="spacer"></div><div class="row"><button class="btn" id="qexp">Descargar informe</button><button class="btn" id="qdns">Limpiar caché DNS</button><button class="btn" id="qbin">Vaciar papelera</button></div></div></div>
+    <div class="grid g4" id="cards"><div class="empty" style="grid-column:1/-1">Cargando…</div></div>`);
+  $("#qdns").onclick=async e=>{ e.target.disabled=true; try{ await api("/api/health/flushdns",{}); toast("Caché DNS limpiada"); }catch(e){toast(e.message,true);} e.target.disabled=false; };
+  $("#qbin").onclick=async e=>{ if(!confirm("¿Vaciar la papelera de reciclaje? No se podrá recuperar su contenido.")) return; e.target.disabled=true; try{ await api("/api/health/emptybin",{}); toast("Papelera vaciada"); }catch(e){toast(e.message,true);} e.target.disabled=false; };
+  $("#qexp").onclick=async e=>{ e.target.disabled=true; try{ await exportHealth(); }catch(err){ toast(err.message,true); } e.target.disabled=false; };
+  try{
+    const o = await api("/api/health/overview");
+    const sc = o.score;
+    $("#score").textContent = sc; $("#score").style.color = sc>=80?"var(--green)":sc>=55?"var(--amber)":"var(--red)";
+    $("#scorelbl").textContent = sc>=80?"Tu PC está en buena forma":sc>=55?"Hay cosas que mejorar":"Conviene hacer mantenimiento";
+    $("#scoredesc").textContent = `${o.startup_count} programas al inicio · ${fmtB(o.temp_bytes)} en temporales`;
+    const def = o.defender||{}, fw = o.firewall||[];
+    const disksHTML = (o.disks||[]).map(d=>`<div class="card stat"><div class="k">Disco ${esc(d.drive)}</div><div class="v">${d.free_gb} GB<span style="font-size:13px;color:var(--muted)"> libres</span></div>
+      <div class="bar ${barCls(d.used_pct)}"><i style="width:${d.used_pct}%"></i></div><div class="d">${d.used_pct}% usado de ${d.total_gb} GB</div></div>`).join("");
+    const m=o.mem||{};
+    mount2(`${disksHTML}
+      <div class="card stat"><div class="k">Memoria RAM</div><div class="v">${m.used_pct||0}%</div><div class="bar ${barCls(m.used_pct)}"><i style="width:${m.used_pct||0}%"></i></div><div class="d">${m.used_gb||0} de ${m.total_gb||0} GB en uso</div></div>
+      <div class="card stat"><div class="k">Temporales</div><div class="v">${fmtB(o.temp_bytes)}</div><div class="d">archivos que se pueden limpiar</div><button class="btn sm" style="margin-top:8px" onclick="show('limpieza')">Limpiar ahora</button></div>
+      <div class="card stat"><div class="k">Antivirus (Defender)</div><div class="v" style="font-size:19px">${def.available?(def.realtime?'<span style="color:var(--green)">Protegido</span>':'<span style="color:var(--red)">Sin protección en tiempo real</span>'):'<span class="muted">No disponible</span>'}</div><div class="d">${def.available?("definiciones: "+(def.sig_age_days<0?"?":def.sig_age_days+" día(s)")):esc(def.note||"")}</div><button class="btn sm" style="margin-top:8px" onclick="show('antivirus')">Abrir antivirus</button></div>
+      <div class="card stat"><div class="k">Firewall</div><div class="v" style="font-size:19px">${o.firewall_ok?'<span style="color:var(--green)">Activado</span>':'<span style="color:var(--amber)">Revisar</span>'}</div><div class="d">${fw.map(p=>esc(p.name)+": "+(p.enabled?"on":"off")).join(" · ")||"—"}</div></div>
+      <div class="card stat"><div class="k">Programas al inicio</div><div class="v">${o.startup_count}</div><div class="d">arrancan con Windows</div><button class="btn sm" style="margin-top:8px" onclick="show('inicio')">Gestionar</button></div>`);
+  }catch(e){ $("#cards").innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`; }
+};
+function mount2(h){ $("#cards").innerHTML=h; }
+
+// ---------- Rendimiento (en vivo) ----------
+const hist = { cpu:[], gpu:[], ram:[] };
+function spark(cv, data, color){
+  const ctx=cv.getContext("2d"), w=cv.width, h=cv.height; ctx.clearRect(0,0,w,h);
+  // rejilla
+  ctx.strokeStyle="#1f1f1f"; ctx.lineWidth=1;
+  for(let i=1;i<4;i++){ const y=h*i/4; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  if(data.length<2) return;
+  const n=60, start=Math.max(0,data.length-n), pts=data.slice(start);
+  const step=w/(n-1);
+  // área
+  ctx.beginPath();
+  pts.forEach((v,i)=>{ const x=i*step, y=h-(v/100)*h; i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+  ctx.lineTo((pts.length-1)*step,h); ctx.lineTo(0,h); ctx.closePath();
+  const grad=ctx.createLinearGradient(0,0,0,h); grad.addColorStop(0,color+"55"); grad.addColorStop(1,color+"00"); ctx.fillStyle=grad; ctx.fill();
+  // línea
+  ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2;
+  pts.forEach((v,i)=>{ const x=i*step, y=h-(v/100)*h; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke();
+}
+views.rendimiento = async ()=>{
+  mount(`<h1>Rendimiento en vivo</h1><p class="sub">Uso de CPU, memoria y GPU en tiempo real. Se actualiza cada segundo.</p>
+    <div class="grid g3" id="perftop">
+      <div class="card"><div class="row between"><h2 style="margin:0">CPU</h2><div class="score" id="cpuv" style="font-size:30px;color:var(--accent)">–</div></div>
+        <canvas id="cpuc" width="520" height="90" style="width:100%;height:90px;margin-top:6px"></canvas>
+        <div class="d muted" id="cpuname" style="font-size:12px"></div><div id="cores" class="row" style="gap:4px;margin-top:8px;flex-wrap:wrap"></div></div>
+      <div class="card"><div class="row between"><h2 style="margin:0">GPU</h2><div class="score" id="gpuv" style="font-size:30px;color:#39d98a">–</div></div>
+        <canvas id="gpuc" width="520" height="90" style="width:100%;height:90px;margin-top:6px"></canvas>
+        <div class="d muted" id="gpuname" style="font-size:12px"></div>
+        <div class="bar" style="margin-top:8px"><i id="vrambar" style="width:0%"></i></div><div class="d muted" id="vram" style="font-size:12px"></div></div>
+      <div class="card"><div class="row between"><h2 style="margin:0">Memoria</h2><div class="score" id="ramv" style="font-size:30px;color:var(--amber)">–</div></div>
+        <canvas id="ramc" width="520" height="90" style="width:100%;height:90px;margin-top:6px"></canvas>
+        <div class="d muted" id="raminfo" style="font-size:12px"></div>
+        <div id="tempwrap" class="d muted" style="font-size:12px;margin-top:8px"></div></div>
+    </div>`);
+  const tick=async()=>{
+    try{
+      const p=(await api("/api/health/perf")).perf;
+      hist.cpu.push(p.cpu_pct||0); hist.gpu.push(p.gpu_pct||0); hist.ram.push((p.ram&&p.ram.used_pct)||0);
+      ["cpu","gpu","ram"].forEach(k=>{ if(hist[k].length>120) hist[k].shift(); });
+      $("#cpuv").textContent=(p.cpu_pct||0).toFixed(0)+"%"; $("#gpuv").textContent=(p.gpu_pct||0).toFixed(0)+"%"; $("#ramv").textContent=((p.ram&&p.ram.used_pct)||0).toFixed(0)+"%";
+      $("#cpuname").textContent=p.cpu_name||""; $("#gpuname").textContent=p.gpu_name||"";
+      const vt=p.gpu_mem_total_mb||0, vu=p.gpu_mem_used_mb||0;
+      $("#vrambar").style.width=(vt?Math.min(100,vu/vt*100):0)+"%"; $("#vram").textContent=vt?`VRAM ${(vu/1024).toFixed(1)} / ${(vt/1024).toFixed(1)} GB`:"";
+      const m=p.ram||{}; $("#raminfo").textContent=`${m.used_gb||0} de ${m.total_gb||0} GB en uso`;
+      $("#tempwrap").textContent = p.cpu_temp_c>0 ? `Temperatura: ${p.cpu_temp_c} °C` : "";
+      // por núcleos
+      if(p.cores&&p.cores.length){ $("#cores").innerHTML=p.cores.map((c,i)=>`<div title="Núcleo ${i} · ${c.toFixed(0)}%" style="flex:1;min-width:14px"><div style="height:34px;background:#1a1a1a;border-radius:3px;display:flex;align-items:flex-end;overflow:hidden"><div style="width:100%;height:${Math.min(100,c)}%;background:${c>85?'var(--red)':'var(--accent)'}"></div></div><div style="text-align:center;font-size:9px;color:#777">${i}</div></div>`).join(""); }
+      const C=$("#cpuc"),G=$("#gpuc"),R=$("#ramc");
+      if(C) spark(C,hist.cpu,"#e10600"); if(G) spark(G,hist.gpu,"#39d98a"); if(R) spark(R,hist.ram,"#ffb24d");
+    }catch(e){ /* sigue intentando */ }
+  };
+  await tick();
+  poll=setInterval(tick,1200);
+};
+
+// ---------- Hardware ----------
+views.hardware = async ()=>{
+  mount(`<h1>Hardware</h1><p class="sub">Componentes de este PC (se leen directamente del sistema).</p>
+    <div id="hw" class="grid g2"><div class="empty" style="grid-column:1/-1">Leyendo el hardware…</div></div>`);
+  const mhz = v => v?(v>=1000?(v/1000).toFixed(1)+" GHz":v+" MHz"):"";
+  const mbps = v => v?(v>=1e9?(v/1e9)+" Gb/s":Math.round(v/1e6)+" Mb/s"):"";
+  const rows = arr => `<table>${arr.map(([k,v])=>`<tr><td class="muted" style="width:150px">${esc(k)}</td><td>${v}</td></tr>`).join("")}</table>`;
+  const card = (title,inner)=>`<div class="card"><h2>${esc(title)}</h2>${inner}</div>`;
+  try{
+    const hw=(await api("/api/health/hardware")).hw;
+    if(hw.error){ $("#hw").innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(hw.error)}</div>`; return; }
+    let h="";
+    // Sistema + SO
+    const sys=hw.sys||{}, os=hw.os||{};
+    h+=card("Equipo", rows([["Fabricante",esc(sys.man||"—")],["Modelo",esc(sys.model||"—")],["Nombre",esc(sys.name||"—")],["Sistema",esc(os.name||"—")],["Versión",esc((os.ver||"")+"  "+(os.arch||""))]]));
+    // Placa base
+    const b=hw.board||{};
+    h+=card("Placa base / BIOS", rows([["Fabricante",esc(b.man||"—")],["Modelo",esc(b.product||"—")],["BIOS",esc(b.bios||"—")]]));
+    // CPU
+    (hw.cpu||[]).forEach(c=>h+=card("Procesador (CPU)", rows([["Modelo",esc(c.name||"—")],["Núcleos",`${c.cores||"?"} núcleos · ${c.threads||"?"} hilos`],["Frecuencia",mhz(c.mhz)]])));
+    // GPU
+    (hw.gpu||[]).forEach(g=>h+=card("Tarjeta gráfica (GPU)", rows([["Modelo",esc(g.name||"—")],["Memoria",g.vram?fmtB(g.vram):"—"],["Driver",esc(g.driver||"—")]])));
+    // Memoria
+    const mem=hw.mem||[]; const totMem=mem.reduce((a,m)=>a+(m.size||0),0);
+    h+=card("Memoria RAM", `<div class="muted" style="margin-bottom:8px">Total: <b style="color:var(--text)">${fmtB(totMem)}</b> · ${mem.length} módulo(s)</div>`+
+      (mem.length?`<table><tr><th>Ranura</th><th>Tamaño</th><th>Velocidad</th><th>Fabricante</th></tr>${mem.map(m=>`<tr><td>${esc(m.slot||"—")}</td><td>${fmtB(m.size)}</td><td>${m.speed?m.speed+" MHz":"—"}</td><td class="muted">${esc(m.man||"")} ${esc(m.part||"")}</td></tr>`).join("")}</table>`:""));
+    // Discos
+    const dk=hw.disk||[];
+    h+=card("Almacenamiento", dk.length?`<table><tr><th>Modelo</th><th>Capacidad</th><th>Interfaz</th></tr>${dk.map(d=>`<tr><td>${esc(d.model||"—")}</td><td>${fmtB(d.size)}</td><td class="muted">${esc(d.iface||"")}</td></tr>`).join("")}</table>`:'<div class="muted">—</div>');
+    // Red
+    const nt=hw.net||[];
+    h+=card("Adaptadores de red", nt.length?`<table><tr><th>Nombre</th><th>MAC</th><th>Velocidad</th></tr>${nt.map(n=>`<tr><td>${esc(n.name||"—")}</td><td class="mono">${esc(n.mac||"—")}</td><td class="muted">${mbps(n.speed)}</td></tr>`).join("")}</table>`:'<div class="muted">—</div>');
+    // Sonido
+    const sd=hw.snd||[];
+    if(sd.length) h+=card("Sonido", `<ul style="margin:0;padding-left:18px">${sd.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`);
+    $("#hw").innerHTML=h;
+  }catch(e){ $("#hw").innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`; }
+};
+
+// ---------- Limpieza ----------
+views.limpieza = async ()=>{
+  mount(`<h1>Limpieza de archivos</h1><p class="sub">Analiza y borra archivos temporales e innecesarios. Se salta lo que esté en uso; nunca toca tus documentos.</p>
+    <div class="row between" style="margin-bottom:14px"><div class="row"><button class="btn pri" id="scan">Analizar</button><button class="btn" id="all">Seleccionar todo</button></div>
+      <div><b id="seltotal">0 B</b> <span class="muted">seleccionado</span> &nbsp; <button class="btn danger" id="clean" disabled>Limpiar seleccionados</button></div></div>
+    <div class="card"><div id="cats" class="empty">Pulsa "Analizar" para ver qué se puede limpiar.</div></div>
+    <p class="note">Las categorías marcadas como "admin" solo se limpian del todo si abres Draco como administrador.</p>`);
+  let cats=[];
+  const sel = ()=> [...document.querySelectorAll(".ck:checked")].map(c=>c.dataset.id);
+  const upd = ()=>{ const ids=sel(); const tot=cats.filter(c=>ids.includes(c.id)).reduce((a,c)=>a+c.bytes,0); $("#seltotal").textContent=fmtB(tot); $("#clean").disabled=ids.length===0; };
+  const render = ()=>{ $("#cats").className=""; $("#cats").innerHTML = cats.length?`<table><tr><th style="width:30px"></th><th>Categoría</th><th>Archivos</th><th>Tamaño</th></tr>
+    ${cats.map(c=>`<tr><td><input type="checkbox" class="ck" data-id="${esc(c.id)}" ${c.bytes>0?"checked":""} ${c.bytes===0?"disabled":""}></td>
+      <td><b>${esc(c.name)}</b> ${c.admin?'<span class="pill p-amber" style="font-size:10px">admin</span>':''}<div class="muted" style="font-size:12px">${esc(c.desc)}</div></td>
+      <td>${fmt(c.count)}</td><td><b>${fmtB(c.bytes)}</b></td></tr>`).join("")}</table>`:'<div class="empty">No se encontraron archivos temporales. 🎉</div>';
+    document.querySelectorAll(".ck").forEach(c=>c.onchange=upd); upd(); };
+  $("#scan").onclick=async e=>{ e.target.disabled=true; $("#cats").className="empty"; $("#cats").innerHTML="Analizando…"; try{ cats=(await api("/api/health/clean/scan")).categories||[]; render(); }catch(err){ $("#cats").innerHTML=esc(err.message); } e.target.disabled=false; };
+  $("#all").onclick=()=>{ document.querySelectorAll(".ck:not(:disabled)").forEach(c=>c.checked=true); upd(); };
+  $("#clean").onclick=async ()=>{ const ids=sel(); if(!ids.length)return; if(!confirm(`¿Borrar los archivos de ${ids.length} categoría(s)? Esta acción no se puede deshacer.`))return;
+    $("#clean").disabled=true; try{ const r=await api("/api/health/clean/run",{categories:ids}); toast(`Liberados ${fmtB(r.freed)} (${fmt(r.removed)} elementos${r.failed?`, ${r.failed} en uso`:""})`); cats=(await api("/api/health/clean/scan")).categories||[]; render(); }catch(e){ toast(e.message,true);} };
+  $("#scan").click();
+};
+
+// ---------- Inicio ----------
+views.inicio = async ()=>{
+  mount(`<h1>Programas al inicio</h1><p class="sub">Desactiva lo que no necesites que arranque con Windows para acelerar el arranque.</p>
+    <div class="card"><div id="list" class="empty">Cargando…</div></div>
+    <p class="note">Los elementos del sistema (HKLM) requieren abrir Draco como administrador para cambiarlos.</p>`);
+  const load=async()=>{ try{ const items=(await api("/api/health/startup")).items||[];
+    $("#list").className = items.length?"":"empty";
+    $("#list").innerHTML = items.length?`<table><tr><th>Programa</th><th>Ubicación</th><th>Comando</th><th style="width:70px">Inicio</th></tr>
+      ${items.map(it=>`<tr><td><b>${esc(it.name)}</b></td><td class="muted">${esc(it.location)}</td><td class="mono muted" style="font-size:11px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.command)}</td>
+        <td><div class="toggle ${it.enabled?"on":""}" data-id="${esc(it.id)}" data-en="${it.enabled?1:0}"></div></td></tr>`).join("")}</table>`:'No hay programas en el inicio.';
+    document.querySelectorAll(".toggle").forEach(t=>t.onclick=async()=>{ const en=t.dataset.en!=="1"; try{ await api("/api/health/startup/toggle",{id:t.dataset.id,enable:en}); toast(en?"Activado en el inicio":"Desactivado del inicio"); load(); }catch(e){ toast(e.message,true);} });
+  }catch(e){ $("#list").innerHTML=esc(e.message); } };
+  load();
+};
+
+// ---------- Procesos ----------
+views.procesos = async ()=>{
+  mount(`<h1>Procesos</h1><p class="sub">Lo que más memoria consume ahora mismo. Finaliza con cuidado: podrías cerrar algo importante.</p>
+    <div class="row" style="margin-bottom:12px"><button class="btn" id="rl">Actualizar</button></div>
+    <div class="card"><div id="procs" class="empty">Cargando…</div></div>`);
+  const load=async()=>{ try{ const ps=(await api("/api/health/processes")).processes||[];
+    $("#procs").className=ps.length?"":"empty";
+    $("#procs").innerHTML=ps.length?`<table><tr><th>Proceso</th><th>PID</th><th>Memoria</th><th>CPU (s)</th><th></th></tr>
+      ${ps.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="mono">${p.pid}</td><td>${p.mem_mb} MB</td><td>${p.cpu}</td>
+        <td><button class="btn sm danger" data-pid="${p.pid}" data-n="${esc(p.name)}">Finalizar</button></td></tr>`).join("")}</table>`:"Sin datos.";
+    document.querySelectorAll("[data-pid]").forEach(b=>b.onclick=async()=>{ if(!confirm(`¿Finalizar ${b.dataset.n} (PID ${b.dataset.pid})? Se perderá lo que no esté guardado.`))return; try{ await api("/api/health/process/kill",{pid:+b.dataset.pid}); toast("Proceso finalizado"); load(); }catch(e){ toast(e.message,true);} });
+  }catch(e){ $("#procs").innerHTML=esc(e.message); } };
+  $("#rl").onclick=load; load();
+};
+
+// ---------- Antivirus ----------
+views.antivirus = async ()=>{
+  mount(`<h1>Antivirus</h1><p class="sub">Usa Microsoft Defender, el antivirus integrado de Windows.</p>
+    <div class="card" id="defcard"><div class="empty">Cargando estado…</div></div>
+    <div class="card" style="margin-top:14px"><div class="row between"><h2 style="margin:0">Análisis</h2><div class="row">
+      <button class="btn" id="upd">Actualizar definiciones</button>
+      <button class="btn pri" id="quick">Análisis rápido</button>
+      <button class="btn" id="full">Análisis completo</button></div></div>
+      <div id="scanstate" class="note">Elige un tipo de análisis. El rápido revisa las zonas donde suele esconderse el malware; el completo revisa todo el disco (tarda).</div></div>`);
+  const loadDef=async()=>{ try{ const d=(await api("/api/health/defender")).status;
+    if(!d.available){ $("#defcard").innerHTML=`<div class="empty">${esc(d.note||"Microsoft Defender no está disponible.")}</div>`; return; }
+    $("#defcard").innerHTML=`<div class="grid g4">
+      <div class="stat"><div class="k">Protección en tiempo real</div><div class="v" style="font-size:18px">${d.realtime?'<span style="color:var(--green)">Activada</span>':'<span style="color:var(--red)">Desactivada</span>'}</div></div>
+      <div class="stat"><div class="k">Definiciones</div><div class="v" style="font-size:18px">${d.sig_age_days<0?"?":(d.sig_age_days===0?"Hoy":d.sig_age_days+" día(s)")}</div><div class="d">${esc(d.sig_version||"")}</div></div>
+      <div class="stat"><div class="k">Último análisis rápido</div><div class="v" style="font-size:16px">${esc(d.last_quick||"nunca")}</div></div>
+      <div class="stat"><div class="k">Último análisis completo</div><div class="v" style="font-size:16px">${esc(d.last_full||"nunca")}</div></div></div>
+      ${(d.threats&&d.threats.length)?`<div style="margin-top:12px"><b style="color:#ff6a60">Amenazas registradas:</b> <span class="muted">${d.threats.map(esc).join(", ")}</span></div>`:'<div style="margin-top:12px" class="muted">Sin amenazas registradas.</div>'}`;
+  }catch(e){ $("#defcard").innerHTML=esc(e.message); } };
+  const startScan=async(kind)=>{ try{ await api("/api/health/defender/scan",{kind}); watch(); }catch(e){ toast(e.message,true);} };
+  const watch=()=>{ $("#scanstate").innerHTML=`<b>Análisis en curso…</b> <span class="muted">puede tardar varios minutos</span><div class="prog"><i></i></div>`;
+    if(poll)clearInterval(poll);
+    poll=setInterval(async()=>{ try{ const s=await api("/api/health/defender/scan/status");
+      if(s.done){ clearInterval(poll);poll=null; $("#scanstate").innerHTML=`<b style="color:${s.found?'#ff6a60':'var(--green)'}">${esc(s.output||(s.error||"Análisis terminado"))}</b>`; if(s.error) $("#scanstate").innerHTML=`<b style="color:#ff6a60">${esc(s.error)}</b>`; loadDef(); }
+      else if(!s.running){ clearInterval(poll);poll=null; }
+      else $("#scanstate").querySelector("b").textContent=`Análisis en curso… (${s.elapsed}s)`;
+    }catch(e){} },2000);
+  };
+  $("#upd").onclick=async e=>{ e.target.disabled=true; $("#scanstate").textContent="Actualizando definiciones…"; try{ await api("/api/health/defender/update",{}); toast("Definiciones actualizadas"); loadDef(); $("#scanstate").textContent="Definiciones actualizadas."; }catch(err){ toast(err.message,true); $("#scanstate").textContent=err.message; } e.target.disabled=false; };
+  $("#quick").onclick=()=>startScan("quick");
+  $("#full").onclick=()=>startScan("full");
+  loadDef();
+  // por si ya había un análisis en marcha
+  try{ const s=await api("/api/health/defender/scan/status"); if(s.running) watch(); }catch(e){}
+};
+
+// ---------- Seguridad ----------
+views.seguridad = async ()=>{
+  mount(`<h1>Seguridad</h1><p class="sub">Comprobaciones de seguridad del equipo.</p><div id="sec" class="grid g2"><div class="empty" style="grid-column:1/-1">Cargando…</div></div>`);
+  const item=(label,ok,val,advice)=>`<div class="card"><div class="row between"><b>${esc(label)}</b><span class="pill ${ok?"p-green":"p-red"}">${esc(val)}</span></div>${advice&&!ok?`<div class="note">${esc(advice)}</div>`:""}</div>`;
+  try{ const s=(await api("/api/health/security")).security;
+    let h = item("Protección en tiempo real (Defender)", s.realtime, s.realtime?"Activada":"Desactivada","Actívala en Seguridad de Windows para estar protegido ante amenazas.");
+    (s.firewall||[]).forEach(p=> h+=item("Firewall · "+p.name, p.enabled, p.enabled?"Activado":"Desactivado","Activa el firewall para este perfil de red."));
+    h+=item("Cifrado de disco (BitLocker)", /Activado/.test(s.bitlocker), s.bitlocker,"Activa BitLocker para proteger tus datos si pierdes el equipo.");
+    h+=item("SmartScreen", s.smartscreen!=="Desactivado", s.smartscreen,"SmartScreen bloquea descargas y webs peligrosas.");
+    h+=item("Control de cuentas (UAC)", s.uac, s.uac?"Activado":"Desactivado","Mantén UAC activado para que las apps pidan permiso antes de cambios importantes.");
+    $("#sec").innerHTML=h;
+  }catch(e){ $("#sec").innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`; }
+};
+
+// ---------- Tareas programadas ----------
+views.programadas = async ()=>{
+  mount(`<h1>Tareas programadas</h1><p class="sub">Actívalas con el interruptor y Draco las ejecuta solo cada cierto tiempo, aunque esté cerrado.</p>
+    <div class="card" style="max-width:640px">
+      <div class="row between" style="margin-bottom:10px"><div><b>Limpieza de temporales</b><div class="muted" style="font-size:12px">Borra archivos temporales e innecesarios automáticamente.</div></div>
+        <div class="toggle" id="t-clean"></div></div>
+      <div class="row" style="margin-bottom:16px"><span class="muted">Cada</span> <input id="clean-h" type="number" min="1" max="720" style="width:80px;padding:6px 8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text)"> <span class="muted">horas</span> <span class="muted" id="clean-last" style="margin-left:auto;font-size:12px"></span></div>
+      <div class="row between" style="margin-bottom:10px"><div><b>Análisis rápido de Defender</b><div class="muted" style="font-size:12px">Lanza un análisis rápido del antivirus.</div></div>
+        <div class="toggle" id="t-def"></div></div>
+      <div class="row"><span class="muted">Cada</span> <input id="def-d" type="number" min="1" max="60" style="width:80px;padding:6px 8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text)"> <span class="muted">días</span> <span class="muted" id="def-last" style="margin-left:auto;font-size:12px"></span></div>
+      <div class="row" style="margin-top:16px"><button class="btn pri" id="sched-save">Guardar</button></div>
+      <div class="note">Al activarlas se registran en el <b>Programador de tareas de Windows</b>, así que se ejecutan <b>aunque Draco esté cerrado</b>. Para registrarlas puede que Windows pida permiso de administrador la primera vez.</div>
+    </div>`);
+  const fmtLast = (iso,msg)=>{ if(!msg) return "nunca ejecutada"; return "última: "+esc(msg); };
+  try{ const s=await api("/api/health/schedule");
+    $("#t-clean").classList.toggle("on", s.clean_enabled);
+    $("#t-def").classList.toggle("on", s.defender_enabled);
+    $("#clean-h").value=s.clean_hours||24; $("#def-d").value=s.defender_days||7;
+    $("#clean-last").textContent=fmtLast(s.last_clean,s.last_clean_msg);
+    $("#def-last").textContent=fmtLast(s.last_defender,s.last_defender_msg);
+  }catch(e){ toast(e.message,true); }
+  $("#t-clean").onclick=()=>$("#t-clean").classList.toggle("on");
+  $("#t-def").onclick=()=>$("#t-def").classList.toggle("on");
+  $("#sched-save").onclick=async()=>{ try{ await api("/api/health/schedule",{
+      clean_enabled:$("#t-clean").classList.contains("on"), clean_hours:+$("#clean-h").value||24,
+      defender_enabled:$("#t-def").classList.contains("on"), defender_days:+$("#def-d").value||7 });
+    toast("Tareas programadas guardadas"); }catch(e){ toast(e.message,true); } };
+};
+
+// ---------- vida de la app ----------
+const _ping=()=>api("/api/ping").catch(()=>{});
+setInterval(_ping,10000); _ping();
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) _ping(); });
+window.addEventListener("focus",_ping);
+window.addEventListener("pagehide",(e)=>{ if(e.persisted) return; try{ navigator.sendBeacon("/api/bye?t="+TOKEN); }catch(err){} });
+
+show("resumen");
+</script>
+</body>
+</html>
