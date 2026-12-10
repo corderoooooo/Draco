@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="18%" r="100%">
+      <stop offset="0%" stop-color="#15151b"/>
+      <stop offset="55%" stop-color="#0c0c10"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </radialGradient>
+    <linearGradient id="redg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff4757"/>
+      <stop offset="100%" stop-color="#c70d1f"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="aRed" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#ff4757"/></marker>
+    <marker id="aGray" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#6b6b78"/></marker>
+
+    <g id="router">
+      <ellipse cx="0" cy="8" rx="46" ry="12" fill="#000" opacity="0.5"/>
+      <ellipse cx="0" cy="0" rx="46" ry="22" fill="#17171d" stroke="url(#redg)" stroke-width="2.5"/>
+      <path d="M-26,-4 L22,-4" stroke="#ff4757" stroke-width="2.4" marker-end="url(#aRed)"/>
+      <path d="M26,6 L-22,6" stroke="#ff4757" stroke-width="2.4" marker-end="url(#aRed)"/>
+      <path d="M-10,-9 L-10,-16 L-18,-16" stroke="#ff8a93" stroke-width="2" fill="none" marker-start="url(#aRed)"/>
+      <path d="M10,9 L10,16 L18,16" stroke="#ff8a93" stroke-width="2" fill="none"/>
+    </g>
+    <g id="server">
+      <rect x="-28" y="-36" width="56" height="72" rx="6" fill="#16161c" stroke="url(#redg)" stroke-width="2.5"/>
+      <rect x="-20" y="-28" width="40" height="10" rx="2" fill="#0e0e12" stroke="#3a3a44"/>
+      <rect x="-20" y="-12" width="40" height="10" rx="2" fill="#0e0e12" stroke="#3a3a44"/>
+      <rect x="-20" y="4" width="40" height="10" rx="2" fill="#0e0e12" stroke="#3a3a44"/>
+      <circle cx="-13" cy="26" r="3.2" fill="#ff4757"/><circle cx="-1" cy="26" r="3.2" fill="#2fbf71"/><circle cx="11" cy="26" r="3.2" fill="#555"/>
+    </g>
+    <g id="pc">
+      <rect x="-34" y="-26" width="68" height="46" rx="4" fill="#16161c" stroke="url(#redg)" stroke-width="2.5"/>
+      <rect x="-28" y="-20" width="56" height="34" rx="2" fill="#0d0d11"/>
+      <path d="M-28,-6 h56 M-10,6 h20" stroke="#ff475733" stroke-width="2"/>
+      <path d="M-12,20 L12,20 L18,32 L-18,32 Z" fill="#16161c" stroke="#3a3a44" stroke-width="2"/>
+    </g>
+    <g id="phone">
+      <rect x="-20" y="-34" width="40" height="68" rx="8" fill="#16161c" stroke="url(#redg)" stroke-width="2.5"/>
+      <rect x="-14" y="-26" width="28" height="48" rx="2" fill="#0d0d11"/>
+      <circle cx="0" cy="28" r="2.6" fill="#ff4757"/>
+    </g>
+    <g id="cloud">
+      <path d="M-58,16 a26,26 0 0,1 4,-50 a30,30 0 0,1 54,-10 a24,24 0 0,1 36,12 a22,22 0 0,1 -6,48 Z"
+            fill="#121218" stroke="url(#redg)" stroke-width="2.5"/>
+    </g>
+    <g id="onion">
+      <path d="M0,-18 q4,-6 1,-11" stroke="#ff8a93" stroke-width="2" fill="none"/>
+      <ellipse cx="0" cy="2" rx="16" ry="19" fill="#1a0e12" stroke="#ff4757" stroke-width="2.4"/>
+      <ellipse cx="0" cy="3" rx="10" ry="12" fill="none" stroke="#ff4757" stroke-width="1.6" opacity="0.8"/>
+      <ellipse cx="0" cy="4" rx="4.5" ry="6" fill="none" stroke="#ff8a93" stroke-width="1.4" opacity="0.8"/>
+    </g>
+    <g id="lock">
+      <path d="M-7,-2 v-5 a7,7 0 0,1 14,0 v5" fill="none" stroke="#ff4757" stroke-width="2.4"/>
+      <rect x="-9" y="-2" width="18" height="15" rx="3" fill="#1a0e12" stroke="#ff4757" stroke-width="2.2"/>
+      <circle cx="0" cy="5" r="2" fill="#ff4757"/>
+    </g>
+    <g id="badge"><circle r="13" fill="url(#redg)"/></g>
+  </defs>
+
+  <rect width="1280" height="960" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <circle cx="44" cy="44" r="9" fill="#ff2e3e" filter="url(#glow)"/>
+  <text x="66" y="40" fill="#f3f3f5" font-size="27" font-weight="700">Draco · Cómo funcionan <tspan fill="#ff4757">Tailscale</tspan> + <tspan fill="#ff4757">Tor</tspan></text>
+  <text x="66" y="63" fill="#9a9aa6" font-size="14.5">Tu PC y tu móvil llegan a casa de forma cifrada y salen a Internet por Tor, sin abrir puertos en el router.</text>
+  <g transform="translate(905,30)" font-size="12.5" fill="#c9c9d2">
+    <line x1="0" y1="6" x2="26" y2="6" stroke="#6b6b78" stroke-width="2.4"/><text x="32" y="10">LAN / fibra</text>
+    <line x1="0" y1="26" x2="26" y2="26" stroke="#ff4757" stroke-width="2.4" stroke-dasharray="5 4"/><text x="32" y="30">Túnel Tailscale (cifrado)</text>
+    <line x1="175" y1="6" x2="201" y2="6" stroke="#ff4757" stroke-width="3"/><text x="207" y="10">Ruta Tor</text>
+    <use href="#lock" transform="translate(184,26) scale(0.7)"/><text x="207" y="30">Cifrado</text>
+  </g>
+  <line x1="40" y1="82" x2="1240" y2="82" stroke="#23232b" stroke-width="1.5"/>
+
+  <!-- Internet -->
+  <use href="#cloud" transform="translate(1120,150) scale(1.15)"/>
+  <text x="1120" y="156" text-anchor="middle" fill="#f3f3f5" font-size="14" font-weight="600">INTERNET</text>
+  <path d="M300,183 V110 H1055 Q1100,110 1104,128" fill="none" stroke="#6b6b78" stroke-width="2.2" marker-end="url(#aGray)"/>
+  <text x="640" y="103" text-anchor="middle" fill="#8a8a95" font-size="12.5">conexión normal del hogar (fibra)</text>
+
+  <!-- RED TOR -->
+  <rect x="690" y="175" width="340" height="150" rx="16" fill="#ff47570d" stroke="#ff4757" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="710" y="202" fill="#ff6b78" font-size="14" font-weight="700">RED TOR</text>
+  <use href="#onion" transform="translate(760,255)"/><text x="760" y="296" text-anchor="middle" fill="#c9c9d2" font-size="12">Relé entrada</text>
+  <use href="#onion" transform="translate(860,240)"/><text x="860" y="281" text-anchor="middle" fill="#c9c9d2" font-size="12">Intermedio</text>
+  <use href="#onion" transform="translate(960,255)"/><text x="960" y="296" text-anchor="middle" fill="#c9c9d2" font-size="12">Relé salida</text>
+  <path d="M778,250 L842,243" stroke="#ff4757" stroke-width="2.4" marker-end="url(#aRed)"/>
+  <path d="M878,245 L942,250" stroke="#ff4757" stroke-width="2.4" marker-end="url(#aRed)"/>
+  <path d="M978,250 Q1040,235 1070,185" fill="none" stroke="#ff4757" stroke-width="2.6" marker-end="url(#aRed)"/>
+
+  <!-- EN CASA -->
+  <rect x="60" y="120" width="560" height="380" rx="18" fill="#ffffff04" stroke="#2f2f39" stroke-width="1.6" stroke-dasharray="3 5"/>
+  <text x="80" y="146" fill="#9a9aa6" font-size="13" font-weight="700" letter-spacing="2">EN CASA</text>
+
+  <use href="#router" transform="translate(300,205)"/>
+  <text x="300" y="243" text-anchor="middle" fill="#f3f3f5" font-size="14" font-weight="600">Router</text>
+  <text x="300" y="260" text-anchor="middle" fill="#8a8a95" font-size="11.5">Sagemcom F@st 5657</text>
+
+  <use href="#server" transform="translate(300,400)"/>
+  <text x="300" y="452" text-anchor="middle" fill="#f3f3f5" font-size="14" font-weight="600">Raspberry Pi</text>
+  <text x="300" y="469" text-anchor="middle" fill="#ff6b78" font-size="11.5">Pi-hole · Tor · Tailscale</text>
+
+  <use href="#pc" transform="translate(140,400)"/>
+  <text x="140" y="454" text-anchor="middle" fill="#f3f3f5" font-size="14" font-weight="600">Tu PC</text>
+
+  <path d="M300,245 V360" stroke="#6b6b78" stroke-width="2.2"/>
+  <path d="M174,400 H266" stroke="#6b6b78" stroke-width="2.2"/>
+  <text x="312" y="318" fill="#8a8a95" font-size="11.5">LAN</text>
+
+  <!-- Tailscale overlay -->
+  <rect x="92" y="368" width="252" height="306" rx="20" fill="#ff47570a" stroke="#ff4757" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <use href="#lock" transform="translate(324,384) scale(0.85)"/>
+  <text x="96" y="700" fill="#ff6b78" font-size="12.5" font-weight="700">RED TAILSCALE · 100.x · cifrada (WireGuard)</text>
+
+  <use href="#phone" transform="translate(140,590)"/>
+  <text x="140" y="642" text-anchor="middle" fill="#f3f3f5" font-size="13.5" font-weight="600">Móvil / portátil</text>
+  <text x="470" y="596" fill="#9a9aa6" font-size="13" font-weight="700" letter-spacing="2">FUERA DE CASA</text>
+  <text x="470" y="617" fill="#7a7a86" font-size="12">el móvil no está en la red local…</text>
+  <text x="470" y="635" fill="#7a7a86" font-size="12">pero sí en la red Tailscale.</text>
+
+  <!-- Tailscale tunnel phone <-> raspberry -->
+  <path d="M165,562 Q250,470 276,434" fill="none" stroke="#ff4757" stroke-width="2.4" stroke-dasharray="6 5"/>
+
+  <!-- Tor path raspberry -> red tor -->
+  <path d="M340,388 Q560,300 712,250" fill="none" stroke="#ff4757" stroke-width="2.8" filter="url(#glow)" marker-end="url(#aRed)"/>
+
+  <!-- Badges -->
+  <use href="#badge" transform="translate(238,508)"/><text x="238" y="513" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">1</text>
+  <text x="258" y="528" fill="#e7e7ee" font-size="12.5">entra por Tailscale</text>
+
+  <use href="#badge" transform="translate(220,400)"/><text x="220" y="405" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">2</text>
+  <text x="140" y="360" text-anchor="middle" fill="#e7e7ee" font-size="11.5">SOCKS5 100.x:9050</text>
+
+  <use href="#badge" transform="translate(545,312)"/><text x="545" y="317" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">3</text>
+  <text x="545" y="296" text-anchor="middle" fill="#e7e7ee" font-size="12.5">Entra en la red Tor</text>
+
+  <use href="#badge" transform="translate(1045,205)"/><text x="1045" y="210" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">4</text>
+  <text x="1058" y="236" fill="#e7e7ee" font-size="12.5">Sale con otra IP y país</text>
+
+  <!-- Explicación -->
+  <g transform="translate(60,730)">
+    <rect width="560" height="200" rx="14" fill="#121218" stroke="#2a2a33"/>
+    <text x="22" y="38" fill="#ff6b78" font-size="17" font-weight="700">🔐 Tailscale — red privada cifrada</text>
+    <text x="22" y="72" fill="#d7d7de" font-size="13.5">• Crea un túnel cifrado (WireGuard) entre tus dispositivos,</text>
+    <text x="34" y="92" fill="#d7d7de" font-size="13.5">sin abrir ni un solo puerto en el router.</text>
+    <text x="22" y="120" fill="#d7d7de" font-size="13.5">• Cada equipo recibe una IP fija <tspan fill="#ff8a93">100.x</tspan>; funciona igual en</text>
+    <text x="34" y="140" fill="#d7d7de" font-size="13.5">casa o fuera, incluso con CGNAT del operador.</text>
+    <text x="22" y="168" fill="#d7d7de" font-size="13.5">• Tu móvil fuera de casa llega al Pi-hole, a Tor y a Homelab</text>
+    <text x="34" y="188" fill="#d7d7de" font-size="13.5">como si estuviera en el salón.</text>
+  </g>
+  <g transform="translate(660,730)">
+    <rect width="560" height="200" rx="14" fill="#121218" stroke="#2a2a33"/>
+    <text x="22" y="38" fill="#ff6b78" font-size="17" font-weight="700">🧅 Tor — salida anónima</text>
+    <text x="22" y="72" fill="#d7d7de" font-size="13.5">• La Raspberry corre Tor como proxy <tspan fill="#ff8a93">SOCKS5</tspan> atado a su</text>
+    <text x="34" y="92" fill="#d7d7de" font-size="13.5">IP de Tailscale (<tspan fill="#ff8a93">100.x:9050</tspan>): solo accesible por tu tailnet.</text>
+    <text x="22" y="120" fill="#d7d7de" font-size="13.5">• El tráfico pasa por 3 relés (entrada → intermedio → salida);</text>
+    <text x="34" y="140" fill="#d7d7de" font-size="13.5">nadie ve a la vez quién eres y a dónde vas.</text>
+    <text x="22" y="168" fill="#d7d7de" font-size="13.5">• Sales a Internet con otra IP y país. Solo la app que use</text>
+    <text x="34" y="188" fill="#d7d7de" font-size="13.5">ese proxy va por Tor; el resto del equipo, no.</text>
+  </g>
+</svg>

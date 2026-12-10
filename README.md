@@ -41,6 +41,19 @@ ventana. **Solo escucha en `127.0.0.1`**: nada queda expuesto a la red. Es **un 
 
 ---
 
+## 🗺️ Cómo funcionan Tailscale y Tor
+
+El corazón del montaje: **Tailscale** crea una red privada cifrada entre tus dispositivos (sin abrir
+puertos) y **Tor** sale a Internet de forma anónima desde la Raspberry. Así es como encaja todo:
+
+<div align="center">
+<img src="docs/img/esquema-tor-tailscale.svg" width="900" alt="Esquema de cómo funcionan Tailscale y Tor en Draco">
+</div>
+
+El montaje paso a paso está en la [guía de más abajo](#-guía-de-montaje-paso-a-paso).
+
+---
+
 ## ⬇️ Descargar (Releases)
 
 1. Ve a la pestaña **[Releases](../../releases/latest)** del repositorio.
