@@ -353,4 +353,7 @@ desde `rsrc_windows_amd64.syso`.
 
 ## 📄 Licencia
 
-MIT © 2026 corderoooooo. Consulta el archivo [LICENSE](LICENSE).
+**PolyForm Noncommercial 1.0.0 © 2026 corderoooooo.** Código a la vista y de **uso libre no
+comercial**: puedes usarlo, modificarlo y compartirlo con fines personales, de estudio o hobby.
+**No se permite el uso comercial ni vender Draco** (ni cobrar por él o integrarlo en un producto de
+pago). Para usos comerciales, pide permiso al autor. Consulta el archivo [LICENSE](LICENSE).
